@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Réseau Pro - Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #f4f6fa;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --highlight: #3b82f6;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
+            --badge-bg: #eff6ff;
+            --badge-text: #1e40af;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --border: #334155;
+            --success: #34d399;
+            --success-bg: #064e3b;
+            --danger: #f87171;
+            --danger-bg: #7f1d1d;
+            --warning: #fbbf24;
+            --warning-bg: #451a03;
+            --highlight: #60a5fa;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --card-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 15px 25px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        /* Welcome / Home Screen */
+        .welcome-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .feature-item {
+            background: var(--bg-body);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Main Quiz & Navigation (Hidden on Home Screen) */
+        .quiz-interface {
+            display: none; /* Rendu visible via JS */
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Global Progress Widget */
+        .global-stats-bar {
+            background: var(--bg-card);
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .global-stats-bar > i {
+            flex-shrink: 0;
+        }
+
+        .global-progress-container {
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .global-progress-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.78rem, 1.6vw, 0.9rem);
+            font-weight: 700;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .global-progress-text span:last-child {
+            white-space: nowrap;
+            color: var(--primary);
+        }
+
+        .global-progress-bg {
+            height: 12px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .global-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .theme-toggle,
+        .reset-btn,
+        .music-toggle,
+        .settings-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-body);
+            color: var(--primary);
+            transition: 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .theme-toggle:hover,
+        .reset-btn:hover,
+        .music-toggle:hover,
+        .settings-toggle:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .settings-menu-container {
+            position: relative;
+        }
+
+        .settings-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 260px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            z-index: 30;
+        }
+
+        .settings-menu[hidden] {
+            display: none;
+        }
+
+        .settings-menu h4 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .settings-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            flex: 1;
+        }
+
+        .volume-slider {
+            width: 100px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .settings-action-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+            color: var(--text-sub);
+            border-radius: 999px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .settings-action-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        body {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .app-container,
+        .header,
+        .welcome-card,
+        .quiz-interface,
+        .quiz-card,
+        .levels-nav,
+        .question-title,
+        .option-item,
+        .review-item {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .protection-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.9);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            z-index: 9999;
+            backdrop-filter: blur(6px);
+            text-align: center;
+            padding: 24px;
+        }
+
+        body.protection-active .app-container {
+            filter: blur(4px) brightness(0.6);
+            transition: filter 0.2s ease;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .levels-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .level-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--bg-card);
+            color: var(--text-sub);
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .level-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--badge-bg);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        .level-btn.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: var(--bg-body);
+        }
+
+        .level-btn.locked .lock-icon {
+            display: block;
+        }
+
+        .level-btn .lock-icon {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        .level-btn .status-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: var(--border);
+            color: var(--text-sub);
+        }
+
+        .level-btn.passed .status-badge {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .level-selection-hint {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-sub);
+        }
+
+        .level-selection-hint .hint-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            animation: bounce 2s infinite;
+        }
+
+        .level-selection-hint h3 {
+            margin: 0 0 8px;
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+
+        .level-selection-hint p {
+            margin: 0;
+            max-width: 420px;
+            margin-inline: auto;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .quiz-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: var(--border);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--highlight));
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-card);
+            font-weight: 500;
+            box-shadow: var(--shadow);
+        }
+
+        .option-item:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: var(--badge-bg);
+            transform: translateY(-1px);
+        }
+
+        .option-item.disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .option-item:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-weight: bold;
+        }
+
+        .option-item .checkbox-sim {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .option-item.selected .checkbox-sim {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .option-item .checkbox-sim i {
+            font-size: 0.75rem;
+            opacity: 0;
+        }
+
+        .option-item.selected .checkbox-sim i {
+            opacity: 1;
+        }
+
+        /* AWS / UDEMY Explanation Area */
+        .explanation-box {
+            display: none;
+            background: var(--success-bg);
+            border-left: 5px solid var(--success);
+            color: var(--text-main);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .explanation-box h4 {
+            margin-top: 0;
+            color: var(--success);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback {
+            padding: 15px 20px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.5;
+            display: none;
+            border: 1px solid transparent;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            align-items: flex-start;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            white-space: normal;
+            overflow: hidden;
+        }
+
+        .feedback > div {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .feedback.show {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feedback-icon {
+            flex-shrink: 0;
+            font-size: 1.15rem;
+            margin-top: 1px;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .feedback-text {
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .feedback.correct-box {
+            background: linear-gradient(135deg, #e8fdf3, #d1fae5);
+            color: #047857;
+            border-color: #10b981;
+        }
+
+        .feedback.incorrect-box {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            color: #b91c1c;
+            border-color: #ef4444;
+        }
+
+        /* End Level Result & Review List */
+        .result-view {
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .score-radial-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+
+        .score-radial-svg {
+            transform: rotate(-90deg);
+            width: 150px;
+            height: 150px;
+        }
+
+        .score-radial-bg {
+            fill: none;
+            stroke: var(--border);
+            stroke-width: 12px;
+        }
+
+        .score-radial-fill {
+            fill: none;
+            stroke-width: 12px;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        .score-radial-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .result-badge {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .result-badge.pass {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .result-badge.fail {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+            margin: 15px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-body);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .stat-val {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        /* Detailed Review UI */
+        .review-section {
+            width: 100%;
+            text-align: left;
+            margin-top: 30px;
+            border-top: 2px solid var(--border);
+            padding-top: 25px;
+        }
+
+        .review-section h3 {
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-item {
+            background: var(--bg-body);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--border);
+        }
+
+        .review-item.correct-item {
+            border-left-color: var(--success);
+        }
+
+        .review-item.incorrect-item {
+            border-left-color: var(--danger);
+        }
+
+        .review-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .review-q-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .review-choices {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .review-choice {
+            padding: 6px 10px;
+            margin: 4px 0;
+            border-radius: 6px;
+        }
+
+        .review-choice.user-correct {
+            background: var(--success-bg);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .review-choice.user-wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .review-choice.correct-unselected {
+            border: 1px dashed var(--success);
+            color: var(--success);
+        }
+
+        .review-explain {
+            background: var(--bg-card);
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+        }
+
+        .btn-restart:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-1px);
+        }
+
+        /* Toast notifications */
+        .encouragement-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: clamp(0.95rem, 2.1vw, 1.1rem);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            pointer-events: none;
+            max-width: min(90vw, 420px);
+            text-align: center;
+            line-height: 1.3;
+            white-space: normal;
+        }
+
+        .encouragement-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .welcome-card {
+                padding: 28px 24px;
+            }
+
+            .welcome-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .global-stats-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 12px;
+            }
+
+            .global-stats-bar > i {
+                margin-bottom: 4px;
+            }
+
+            .global-progress-container {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .header h1 {
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .header-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .settings-menu {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+                min-width: min(92vw, 280px);
+            }
+
+            .settings-row {
+                flex-wrap: wrap;
+            }
+
+            .settings-action-btn {
+                flex: 1 1 100%;
+                justify-content: center;
+            }
+
+            .volume-control {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .volume-slider {
+                width: 100%;
+            }
+
+            .level-selection-hint {
+                padding: 28px 16px;
+            }
+
+            .level-selection-hint .hint-icon {
+                font-size: 2rem;
+            }
+
+            .levels-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-card {
+                padding: 20px;
+            }
+
+            .progress-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .question-title {
+                font-size: 1.1rem;
+            }
+
+            .footer-actions {
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .review-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            .feedback,
+            .explanation-box {
+                padding: 12px 14px;
+                border-radius: 10px;
+            }
+
+            .feedback {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .feedback-icon {
+                margin-top: 0;
+            }
+
+            .encouragement-toast {
+                top: 12px;
+                padding: 12px 18px;
+                border-radius: 999px;
+                width: calc(100% - 24px);
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feedback,
+            .explanation-box {
+                font-size: 0.88rem;
+                line-height: 1.45;
+            }
+
+            .encouragement-toast {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+
+            .settings-menu {
+                min-width: calc(100vw - 24px);
+                padding: 12px;
+            }
+
+            .settings-toggle {
+                width: 42px;
+                height: 42px;
+            }
+
+            .settings-action-btn {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 20px 16px;
+            }
+
+            .welcome-features,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header,
+            .global-stats-bar,
+            .quiz-card {
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .global-progress-text {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                font-size: 0.8rem;
+            }
+
+            .global-progress-bg {
+                height: 10px;
+            }
+
+            .option-item {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+
+            .option-item span {
+                font-size: 0.95rem;
+                line-height: 1.4;
+            }
+
+            .review-item {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+<div id="protection-overlay" class="protection-overlay">Copie et capture interdites</div>
+
+<div class="app-container">
+    <div class="header">
+        <h1><i class="fas fa-graduation-cap"></i> Master Réseau Pro</h1>
+        <div class="header-actions">
+            <div class="settings-menu-container">
+                <button class="settings-toggle" id="settings-toggle" onclick="toggleSettingsMenu()" title="Paramètres">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div id="settings-menu" class="settings-menu" hidden>
+                    <h4>Paramètres</h4>
+                    <div class="settings-group">
+                        <div class="settings-row">
+                            <span style="font-size:0.9rem; color:var(--text-sub);">Volume</span>
+                            <div class="volume-control" title="Régler le volume de la musique">
+                                <i class="fas fa-volume-down" style="color: var(--primary);"></i>
+                                <input id="music-volume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" oninput="setMusicVolume(this.value)">
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <button class="settings-action-btn" type="button" id="music-toggle" onclick="toggleMusic()" title="Mettre la musique en pause">
+                                <i id="music-icon" class="fas fa-volume-up"></i>
+                                <span>Musique</span>
+                            </button>
+                            <button class="settings-action-btn" type="button" onclick="resetProgress()" title="Réinitialiser la progression">
+                                <i class="fas fa-undo"></i>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                        <div class="settings-row">
+                            <button class="settings-action-btn" type="button" onclick="toggleTheme()" title="Basculer Mode Jour/Nuit">
+                                <i id="theme-icon" class="fas fa-moon"></i>
+                                <span>Thème</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcome-screen" class="welcome-card">
+        <div class="welcome-icon">
+            <i class="fas fa-network-wired"></i>
+        </div>
+        <h2 style="margin: 0; font-size: 1.8rem; color: var(--primary);">Prêt à devenir un Expert Réseau ?</h2>
+        <p style="color: var(--text-sub); max-width: 580px; line-height: 1.6; margin: 0;">
+            Mesurez vos compétences à travers notre parcours d'apprentissage interactif inspiré des meilleures plateformes de certification. Progressez étape par étape du niveau débutant à expert.
+        </p>
+
+        <div class="welcome-features">
+            <div class="feature-item">
+                <i class="fas fa-route"></i>
+                <strong>3 Niveaux Progressifs</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: var(--text-sub);">Débutant, Intermédiaire et Expert à débloquer.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-medal"></i>
+                <strong>70% pour réussir</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: var(--text-sub);">Obtenez le score requis pour ouvrir l'étape suivante.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Explications (Rationale)</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: var(--text-sub);">Analysez chaque réponse en détail après validation.</p>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()" style="font-size: 1.1rem; padding: 16px 40px; margin-top: 10px;">
+            <i class="fas fa-play"></i> Commencer l'aventure
+        </button>
+    </div>
+
+    <div id="quiz-interface" class="quiz-interface">
+        
+        <div class="global-stats-bar">
+            <i class="fas fa-chart-line fa-2x" style="color: var(--primary);"></i>
+            <div class="global-progress-container">
+                <div class="global-progress-text">
+                    <span>Progression Globale (150 Questions)</span>
+                    <span id="global-percent">0% (0 / 150)</span>
+                </div>
+                <div class="global-progress-bg">
+                    <div id="global-progress-fill" class="global-progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="levels-nav">
+            <button id="btn-debutant" class="level-btn active" onclick="switchLevel('debutant')">
+                <i class="lock-icon fas fa-lock" id="lock-debutant"></i>
+                <i class="fas fa-baby-carriage fa-lg"></i>
+                <span>Débutant</span>
+                <span class="status-badge" id="badge-debutant">Non commencé</span>
+            </button>
+            <button id="btn-intermediaire" class="level-btn locked" onclick="switchLevel('intermediaire')">
+                <i class="lock-icon fas fa-lock" id="lock-intermediaire"></i>
+                <i class="fas fa-route fa-lg"></i>
+                <span>Intermédiaire</span>
+                <span class="status-badge" id="badge-intermediaire">Verrouillé</span>
+            </button>
+            <button id="btn-expert" class="level-btn locked" onclick="switchLevel('expert')">
+                <i class="lock-icon fas fa-lock" id="lock-expert"></i>
+                <i class="fas fa-trophy fa-lg"></i>
+                <span>Expert</span>
+                <span class="status-badge" id="badge-expert">Verrouillé</span>
+            </button>
+        </div>
+
+        <div class="quiz-card">
+            <div id="level-selection-hint" class="level-selection-hint">
+                <div class="hint-icon"><i class="fas fa-hand-pointer"></i></div>
+                <h3>Choisissez votre niveau</h3>
+                <p>Cliquez sur un niveau débloqué ci-dessus pour accéder à la page de préparation et lancer le quiz.</p>
+            </div>
+
+            <div id="quiz-running-view" style="display: none;">
+                <div class="progress-header">
+                    <span id="question-index-label">Question 1 de 50</span>
+                    <span id="question-pct-label">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+
+                <div class="question-badge" id="question-type-badge">Choix unique</div>
+                <div class="question-title" id="question-text">Chargement de la question...</div>
+
+                <div class="options-list" id="options-container">
+                    </div>
+
+                <div id="feedback-area" class="feedback"></div>
+
+                <div id="explanation-area" class="explanation-box">
+                    <h4><i class="fas fa-info-circle"></i> Rationale & Explication</h4>
+                    <p id="explanation-text"></p>
+                </div>
+            </div>
+
+            <div id="quiz-result-view" class="result-view">
+                <h2 id="result-level-title" style="margin: 0; color: var(--primary);">Résultats Niveau Débutant</h2>
+                
+                <div class="score-radial-container">
+                    <svg class="score-radial-svg">
+                        <circle class="score-radial-bg" cx="75" cy="75" r="70"></circle>
+                        <circle id="score-radial-fill" class="score-radial-fill" cx="75" cy="75" r="70" stroke="var(--success)"></circle>
+                    </svg>
+                    <div class="score-radial-text" id="score-radial-percent">0%</div>
+                </div>
+
+                <div id="result-status-badge" class="result-badge pass">Réussi</div>
+                <p id="result-message" style="margin: 5px 0 15px 0; color: var(--text-sub); font-size: 0.95rem; line-height: 1.5; max-width: 500px;"></p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-correct">0 / 50</div>
+                        <div class="stat-label">Réponses Correctes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-req">70% (35/50)</div>
+                        <div class="stat-label">Minimum requis</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3><i class="fas fa-clipboard-list"></i> Bilan détaillé des réponses</h3>
+                    <div class="review-list" id="review-questions-container">
+                        </div>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button id="restart-btn" class="btn btn-restart" onclick="restartCurrentLevel()" style="display: none;">↺ Recommencer</button>
+                <button id="action-btn" class="btn btn-primary" onclick="handleActionClick()">Valider la réponse</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="encouragement-toast" class="encouragement-toast"></div>
+
+<script>
+    // ============ DOM Element Caching ============
+    // Cache DOM elements for better performance and robustness
+    const domCache = {
+        // Main containers
+        appContainer: null,
+        welcomeScreen: null,
+        quizInterface: null,
+        quizRunningView: null,
+        quizResultView: null,
+        
+        // Header & Navigation
+        header: null,
+        settingsToggle: null,
+        settingsMenu: null,
+        themeIcon: null,
+        
+        // Progress bars
+        globalProgressFill: null,
+        globalPercent: null,
+        progressBarFill: null,
+        questionIndexLabel: null,
+        questionPctLabel: null,
+        
+        // Question display
+        questionText: null,
+        questionTypeBadge: null,
+        optionsContainer: null,
+        feedbackArea: null,
+        explanationArea: null,
+        explanationText: null,
+        
+        // Action buttons
+        actionBtn: null,
+        restartBtn: null,
+        
+        // Results display
+        resultLevelTitle: null,
+        scoreRadialPercent: null,
+        scoreRadialFill: null,
+        resultStatusBadge: null,
+        resultMessage: null,
+        statCorrect: null,
+        statReq: null,
+        reviewQuestionsContainer: null,
+        
+        // Toast & overlays
+        encouragementToast: null,
+        protectionOverlay: null,
+        
+        // Music controls
+        musicToggle: null,
+        musicIcon: null,
+        musicVolume: null,
+        
+        // Level buttons
+        btnDebutant: null,
+        btnIntermediaire: null,
+        btnExpert: null,
+        badgeDebutant: null,
+        badgeIntermediaire: null,
+        badgeExpert: null,
+        lockDebutant: null,
+        lockIntermediaire: null,
+        lockExpert: null,
+        
+        // Initialize all cached elements
+        init() {
+            try {
+                this.appContainer = document.getElementById('app-container') || document.querySelector('.app-container');
+                this.welcomeScreen = document.getElementById('welcome-screen');
+                this.quizInterface = document.getElementById('quiz-interface');
+                this.quizRunningView = document.getElementById('quiz-running-view');
+                this.quizResultView = document.getElementById('quiz-result-view');
+                this.header = document.querySelector('.header');
+                this.settingsToggle = document.getElementById('settings-toggle');
+                this.settingsMenu = document.getElementById('settings-menu');
+                this.themeIcon = document.getElementById('theme-icon');
+                this.globalProgressFill = document.getElementById('global-progress-fill');
+                this.globalPercent = document.getElementById('global-percent');
+                this.progressBarFill = document.getElementById('progress-bar-fill');
+                this.questionIndexLabel = document.getElementById('question-index-label');
+                this.questionPctLabel = document.getElementById('question-pct-label');
+                this.questionText = document.getElementById('question-text');
+                this.questionTypeBadge = document.getElementById('question-type-badge');
+                this.optionsContainer = document.getElementById('options-container');
+                this.feedbackArea = document.getElementById('feedback-area');
+                this.explanationArea = document.getElementById('explanation-area');
+                this.explanationText = document.getElementById('explanation-text');
+                this.actionBtn = document.getElementById('action-btn');
+                this.restartBtn = document.getElementById('restart-btn');
+                this.resultLevelTitle = document.getElementById('result-level-title');
+                this.scoreRadialPercent = document.getElementById('score-radial-percent');
+                this.scoreRadialFill = document.getElementById('score-radial-fill');
+                this.resultStatusBadge = document.getElementById('result-status-badge');
+                this.resultMessage = document.getElementById('result-message');
+                this.statCorrect = document.getElementById('stat-correct');
+                this.statReq = document.getElementById('stat-req');
+                this.reviewQuestionsContainer = document.getElementById('review-questions-container');
+                this.encouragementToast = document.getElementById('encouragement-toast');
+                this.protectionOverlay = document.getElementById('protection-overlay');
+                this.musicToggle = document.getElementById('music-toggle');
+                this.musicIcon = document.getElementById('music-icon');
+                this.musicVolume = document.getElementById('music-volume');
+                this.btnDebutant = document.getElementById('btn-debutant');
+                this.btnIntermediaire = document.getElementById('btn-intermediaire');
+                this.btnExpert = document.getElementById('btn-expert');
+                this.badgeDebutant = document.getElementById('badge-debutant');
+                this.badgeIntermediaire = document.getElementById('badge-intermediaire');
+                this.badgeExpert = document.getElementById('badge-expert');
+                this.lockDebutant = document.getElementById('lock-debutant');
+                this.lockIntermediaire = document.getElementById('lock-intermediaire');
+                this.lockExpert = document.getElementById('lock-expert');
+            } catch (e) {
+                console.error('Error initializing DOM cache:', e);
+            }
+        }
+    };
+
+    // Base de données finale unifiée (100 questions uniques au total)
+    const quizDatabase = {
+        debutant: [
+            {"q": "Que signifie l'acronyme IP ?", "options": ["Internet Protocol", "Intranet Protocol", "Instant Port", "Internal Process"], "correct": [0], "explain": "IP signifie 'Internet Protocol'. Il s'agit du protocole fondamental de la couche réseau du modèle OSI, chargé d'adresser et d'acheminer les paquets d'un hôte à un autre à travers différents réseaux interconnectés."},
+            {"q": "Sur combien de bits est codée une adresse IPv4 ?", "options": ["16 bits", "32 bits", "64 bits", "128 bits"], "correct": [1], "explain": "Une adresse IPv4 est codée sur 32 bits, répartis en 4 octets séparés par des points (ex. 192.168.1.1). Cela permet d'obtenir environ 4,3 milliards d'adresses uniques théoriques."},
+            {"q": "Quelle est l'adresse de loopback (bouclage) par défaut en IPv4 ?", "options": ["192.168.1.1", "127.0.0.1", "10.0.0.1", "255.255.255.255"], "correct": [1], "explain": "L'adresse 127.0.0.1 (définie dans la plage 127.0.0.0/8) est l'adresse de boucle locale (loopback). Elle permet à un appareil d'envoyer des paquets vers sa propre pile réseau pour effectuer des tests internes."},
+            {"q": "Quel protocole est utilisé pour attribuer dynamiquement des adresses IP ?", "options": ["DNS", "DHCP", "HTTP", "FTP"], "correct": [1], "explain": "Le DHCP (Dynamic Host Configuration Protocol) configure automatiquement les paramètres réseau d'un hôte, notamment son adresse IP, son masque de sous-réseau, sa passerelle par défaut et ses serveurs DNS."},
+            {"q": "Quel composant réseau fonctionne principalement à la Couche 1 (Physique) du modèle OSI ?", "options": ["Le Routeur", "Le Commutateur (Switch)", "Le Hub (Concentrateur)", "Le Pare-feu (Firewall)"], "correct": [2], "explain": "Le Hub (concentrateur) est un équipement bête de couche physique (Couche 1). Il se contente de répliquer tous les signaux électriques reçus sur un port vers tous les autres ports, sans analyser les adresses physiques ou logiques (contrairement au switch)."},
+            {"q": "Que signifie WAN ?", "options": ["Wide Area Network", "West Access Network", "Wireless Area Network", "Web Address Number"], "correct": [0], "explain": "WAN signifie 'Wide Area Network' (Réseau étendu). Il s'agit d'un réseau informatique couvrant une large zone géographique, comme un pays, un continent ou la planète entière (comme Internet)."},
+            {"q": "Quel protocole permet de traduire un nom de domaine (comme google.com) en adresse IP ?", "options": ["FTP", "DNS", "SMTP", "ARP"], "correct": [1], "explain": "Le DNS (Domain Name System) fait office d'annuaire d'Internet. Il convertit des noms d'hôtes lisibles par l'humain en adresses IP utilisables par les machines."},
+            {"q": "Quel connecteur est standard pour les câbles réseau en cuivre à paires torsadées ?", "options": ["RJ11", "RJ45", "BNC", "USB-C"], "correct": [1], "explain": "Le connecteur RJ45 est l'interface physique standardisée pour connecter les câbles réseau en cuivre à paires torsadées (catégorie 5e, 6, 6a, etc.) aux cartes réseau."},
+            {"q": "Quelle commande permet de tester la connectivité réseau vers une autre machine ?", "options": ["ipconfig", "tracert", "ping", "netstat"], "correct": [2], "explain": "La commande 'ping' envoie des paquets ICMP Echo Request vers une cible pour mesurer le temps de réponse et s'assurer que l'appareil de destination est accessible."},
+            {"q": "Quelle est la longueur par défaut d'une adresse physique MAC ?", "options": ["32 bits", "48 bits", "64 bits", "128 bits"], "correct": [1], "explain": "Une adresse MAC (Media Access Control) est codée sur 48 bits (soit 6 octets) représentés sous forme hexadécimale (ex : 00:1A:2B:3C:4D:5E). Elle est unique à chaque interface réseau physique."},
+            {"q": "Quel protocole crypte la navigation web ?", "options": ["HTTP", "FTP", "HTTPS", "Telnet"], "correct": [2], "explain": "HTTPS (HyperText Transfer Protocol Secure) combine le protocole HTTP standard avec un chiffrement SSL/TLS pour sécuriser la transmission de données sensibles."},
+            {"q": "À quel modèle appartient la couche 'Transport' ?", "options": ["Modèle OSI uniquement", "Modèle TCP/IP uniquement", "Aux modèles OSI et TCP/IP", "À aucun des deux"], "correct": [2], "explain": "La couche 'Transport' (Layer 4 dans l'OSI) existe à la fois dans le modèle OSI et dans le modèle TCP/IP. Elle gère la communication de bout en bout avec des protocoles comme TCP ou UDP."},
+            {"q": "Quel type de câble est le moins sensible aux interférences électromagnétiques ?", "options": ["Câble coaxial", "Paires torsadées non blindées (UTP)", "Fibre optique", "Paires torsadées blindées (STP)"], "correct": [2], "explain": "La fibre optique transmet les données sous forme de signaux lumineux à l'intérieur d'un fil de verre ou de plastique. Comme elle n'utilise pas de courant électrique, elle est totalement insensible aux interférences électromagnétiques (EMI)."},
+            {"q": "Que signifie l'acronyme LAN ?", "options": ["Local Area Network", "Link Access Network", "Local Address Name", "Light Access Node"], "correct": [0], "explain": "Un LAN (Local Area Network) est un réseau local à portée géographique limitée, comme un bureau, une maison ou un campus universitaire."},
+            {"q": "Quel protocole de messagerie est utilisé pour envoyer des e-mails ?", "options": ["POP3", "IMAP", "SMTP", "HTTP"], "correct": [2], "explain": "Le protocole SMTP (Simple Mail Transfer Protocol) gère l'acheminement et l'envoi des messages électroniques d'un client de messagerie vers un serveur, puis d'un serveur à un autre."},
+            {"q": "Quelle est la fonction principale d'un commutateur (Switch) ?", "options": ["Connecter différents réseaux", "Filtrer et acheminer les trames au sein d'un même réseau local", "Attribuer des adresses IP", "Traduire les noms de domaine"], "correct": [1], "explain": "Le commutateur (Switch) travaille à la Couche 2 (Liaison de données) et utilise une table d'adresses MAC (table CAM) pour diriger les trames spécifiquement vers le port du destinataire."},
+            {"q": "Dans quel mode de transmission les données circulent-elles dans les deux sens mais pas simultanément ?", "options": ["Simplex", "Half-Duplex", "Full-Duplex", "Multiplex"], "correct": [1], "explain": "En mode Half-Duplex, deux appareils peuvent envoyer et recevoir des informations, mais un seul à la fois (par exemple, à la manière d'un talkie-walkie)."},
+            {"q": "Quelle plage d'adresses IP correspond à la classe C ?", "options": ["1.0.0.0 à 126.255.255.255", "128.0.0.0 à 191.255.255.255", "192.0.0.0 à 223.255.255.255", "224.0.0.0 à 239.255.255.255"], "correct": [2], "explain": "La classe C d'adresses IPv4 est définie par la plage allant de 192.0.0.0 à 223.255.255.255. Son masque par défaut est 255.255.255.0 (/24)."},
+            {"q": "Quelle est la passerelle par défaut d'un hôte ?", "options": ["L'adresse du serveur DNS", "L'adresse IP de son propre ordinateur", "L'adresse IP de l'interface du routeur connecté au réseau local", "L'adresse IP du commutateur local"], "correct": [2], "explain": "La passerelle par défaut (Default Gateway) est l'adresse IP du routeur local qui permet de sortir du sous-réseau local actuel vers d'autres réseaux distants (ex : Internet)."},
+            {"q": "Quel protocole est considéré comme non fiable et sans connexion (connectionless) ?", "options": ["TCP", "UDP", "HTTP", "SSH"], "correct": [1], "explain": "UDP (User Datagram Protocol) est un protocole de la couche Transport rapide, sans connexion ni contrôle de flux. Il n'offre aucune garantie de bonne réception des paquets (contrairement à TCP)."},
+            {"q": "Qu'est-ce qu'un SSID ?", "options": ["Un protocole de sécurité sans fil", "Le nom d'un réseau Wi-Fi", "Un type d'antenne", "Une clé de chiffrement"], "correct": [1], "explain": "SSID signifie 'Service Set Identifier'. C'est le nom unique et publiquement diffusé (ou caché) qui identifie un réseau sans fil local (Wi-Fi)."},
+            {"q": "Quel port est utilisé par défaut par le protocole HTTP ?", "options": ["21", "22", "80", "443"], "correct": [2], "explain": "Le protocole HTTP (Hypertext Transfer Protocol) non sécurisé écoute par défaut sur le port 80 (TCP)."},
+            {"q": "Quelle commande sous Windows affiche la configuration IP complète de votre PC ?", "options": ["ifconfig", "ipconfig /all", "ping localhost", "netstat -a"], "correct": [1], "explain": "La commande 'ipconfig /all' affiche l'ensemble de la configuration réseau Windows en détail (adresse IP, MAC, passerelle, DNS, baux DHCP). 'ifconfig' est l'équivalent sous Linux."},
+            {"q": "Lequel de ces éléments est une adresse IPv4 privée de Classe A ?", "options": ["192.168.1.1", "172.16.0.1", "10.0.0.5", "8.8.8.8"], "correct": [2], "explain": "La RFC 1918 réserve la plage d'adresses privées de Classe A allant de 10.0.0.0 à 10.255.255.255. L'adresse 10.0.0.5 se situe dans cette plage."},
+            {"q": "Combien de couches comporte le modèle OSI ?", "options": ["4", "5", "7", "9"], "correct": [2], "explain": "Le modèle OSI (Open Systems Interconnection) est composed de 7 couches logiques structurant les communications réseau (Physique, Liaison, Réseau, Transport, Session, Présentation, Application)."},
+            {"q": "Quel protocole est utilisé pour télécharger des fichiers de manière simple et directe sur un serveur ?", "options": ["SMTP", "FTP", "DNS", "DHCP"], "correct": [1], "explain": "FTP (File Transfer Protocol) utilise les ports TCP 20 et 21 pour le transfert bidirectionnel et fiable de fichiers sur un réseau."},
+            {"q": "Qu'est-ce que le masque de sous-réseau ?", "options": ["Une adresse physique unique", "Un outil pour différencier la partie réseau et la partie hôte d'une adresse IP", "Un système de pare-feu", "Une méthode de chiffrement"], "correct": [1], "explain": "Le masque de sous-réseau est un filtre de 32 bits composé d'une suite continue de bits à 1 puis à 0 permettant d'isoler l'adresse réseau de l'adresse de l'hôte au sein d'un bloc IP."},
+            {"q": "Dans quel type de topologie réseau tous les nœuds sont-ils connectés à un point central ?", "options": ["Topologie en anneau", "Topologie en bus", "Topologie en étoile", "Topologie maillée"], "correct": [2], "explain": "La topologie en étoile connecte tous les ordinateurs à un équipement central (comme un commutateur), ce qui est la norme dans les réseaux LAN modernes."},
+            {"q": "Qu'indique un voyant vert fixe sur un port Ethernet de commutateur ?", "options": ["Une collision réseau", "Une liaison physique établie (Link)", "Un transfert de données en cours", "Une panne matérielle"], "correct": [1], "explain": "Un voyant vert fixe signifie qu'une connexion physique électrique ou optique valide est établie avec l'équipement distant. S'il clignote, cela indique une activité de trafic."},
+            // NOUVELLES QUESTIONS DÉBUTANT (Total : 30)
+            {"q": "Quel composant logiciel bloque ou autorise le trafic réseau basé sur des règles de sécurité ?", "options": ["Le Routeur", "Le Pare-feu (Firewall)", "Le Commutateur", "Le Serveur DNS"], "correct": [1], "explain": "Un pare-feu inspecte les paquets entrants et sortants et applique des règles strictes pour protéger le réseau contre les accès non autorisés."}
+        ],
+        intermediaire: [
+            {"q": "Quelle est l'adresse réseau valide pour l'hôte 192.168.10.45/27 ?", "options": ["192.168.10.0", "192.168.10.32", "192.168.10.16", "192.168.10.40"], "correct": [1], "explain": "Un masque /27 correspond à des blocs de 32 adresses. Le bloc de sous-réseau contenant l'hôte 45 commence à l'adresse réseau 192.168.10.32 et s'étend jusqu'à l'adresse de diffusion 192.168.10.63."},
+            {"q": "Dans quel état se trouve un port de switch géré par STP (Spanning Tree Protocol) s'il bloque le trafic pour éviter une boucle ?", "options": ["Forwarding", "Listening", "Blocking", "Learning"], "correct": [2], "explain": "Le Spanning Tree Protocol (STP) bascule les ports redondants et risqués de boucles en état 'Blocking' (blocage), où ils ne transfèrent aucune trame utilisateur mais continuent d'écouter les trames de contrôle (BPDU)."},
+            {"q": "Quelle la fonction principale du protocole NAT (Network Address Translation) ?", "options": ["Traduire les noms d'hôtes en adresses IP", "Convertir des adresses IP privées en adresses IP publiques", "Sécuriser les connexions VPN", "Empêcher les attaques par déni de service"], "correct": [1], "explain": "Le protocole NAT résout la pénurie d'adresses publiques en réécrivant à la volée les adresses sources privées des paquets sortants vers une ou plusieurs adresses IP publiques routables."},
+            {"q": "Combien de sous-réseaux utilisables peut-on créer avec un masque /26 à partir d'une classe C classique ?", "options": ["2", "4", "8", "16"], "correct": [1], "explain": "Une classe C utilise par défaut un masque /24. Découper ce réseau avec un masque /26 (soit 2 bits réseau supplémentaires) permet de générer 2^2 = 4 sous-réseaux (chacun de taille de 64 adresses)."},
+            {"q": "Qu'est-ce que le protocole SNMP ?", "options": ["Un protocole de routage externe", "Un protocole de gestion et de supervision des équipements réseau", "Une méthode de chiffrement sans fil", "Un protocole de transfert de fichiers"], "correct": [1], "explain": "SNMP (Simple Network Management Protocol) sert à administrer, surveiller et remonter des alertes d'équipements actifs sur des réseaux TCP/IP."},
+            {"q": "Quel est le masque de sous-réseau par défaut pour une adresse IP de classe B ?", "options": ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.224"], "correct": [1], "explain": "La classe B utilise par défaut un masque réseau de /16, soit 255.255.0.0, réservant 16 bits à la partie réseau et 16 bits pour l'adressage des hôtes."},
+            {"q": "Quel protocole de routage utilise l'algorithme Bellman-Ford (Vecteur de distance) ?", "options": ["OSPF", "RIP", "IS-IS", "BGP"], "correct": [1], "explain": "RIP (Routing Information Protocol) utilise l'algorithme de Bellman-Ford pour calculer les chemins en se basant sur le nombre de sauts comme métrique principale."},
+            {"q": "Dans le processus DHCP (DORA), quel est le premier message envoyé par le client ?", "options": ["DHCP Offer", "DHCP Discover", "DHCP Request", "DHCP Acknowledge"], "correct": [1], "explain": "Le processus commence par un message de diffusion 'DHCP Discover' de l'hôte client cherchant des serveurs DHCP disponibles."},
+            {"q": "Sur quel port écoute par défaut un serveur DNS pour traiter les requêtes standards des clients ?", "options": ["53", "67", "69", "80"], "correct": [0], "explain": "Le service DNS répond traditionnellement sur le port UDP/TCP 53 pour traiter les résolutions de requêtes clients."},
+            {"q": "Quel est le rôle du protocole VRRP (Virtual Router Redundancy Protocol) ?", "options": ["Chiffrer le trafic WAN", "Fournir une passerelle par défaut redondante (haute disponibilité)", "Créer des tunnels VPN", "Superviser la bande passante"], "correct": [1], "explain": "VRRP permet d'assigner une adresse IP virtuelle partagée entre plusieurs routeurs physiques. Si le routeur primaire tombe en panne, le routeur de sauvegarde prend le relais immédiatement."},
+            {"q": "Combien d'adresses d'hôtes utilisables y a-t-il dans un sous-réseau avec un masque /29 ?", "options": ["2", "4", "6", "8"], "correct": [2], "explain": "Un masque /29 réserve 3 bits d'hôte. Le nombre d'adresses total d'un tel bloc est de 2^3 = 8. En retirant les adresses réseau et de diffusion, il reste 6 adresses hôtes disponibles."},
+            {"q": "Qu'est-ce qu'un 'Trunk' (norme 802.1Q) sur un switch ?", "options": ["Une liaison qui ne transporte qu'un seul VLAN", "Une liaison physique transportant le trafic de plusieurs VLANs simultanément grâce au marquage (tagging)", "Un câble d'alimentation redondant", "Un protocole de routage dynamique"], "correct": [1], "explain": "Le protocole d'encapsulation 802.1Q ajoute une balise ('tag') dans l'en-tête de la trame Ethernet pour spécifier à quel VLAN appartient le trafic traversant la liaison partagée."},
+            {"q": "Quelle est la distance administrative par défaut du protocole de routage OSPF sur les équipements Cisco ?", "options": ["90", "110", "120", "20"], "correct": [1], "explain": "OSPF possède une distance administrative globale par défaut de 110 sur le matériel Cisco (RIP est à 120 et EIGRP interne à 90)."},
+            {"q": "Quel algorithme est utilisé par OSPF pour calculer le chemin le plus court ?", "options": ["Bellman-Ford", "Dijkstra (SPF)", "DUAL", "Diffie-Hellman"], "correct": [1], "explain": "OSPF (Open Shortest Path First) s'appuie sur l'algorithme de Dijkstra (Shortest Path First) pour dreser l'arbre des chemins les plus courts du réseau."},
+            {"q": "Qu'est-ce qu'une adresse IP APIPA (Automatic Private IP Addressing) ?", "options": ["Une adresse dans la plage 169.254.0.0/16 auto-assignée en l'absence de serveur DHCP", "Une adresse réservée aux serveurs de base de données", "Une adresse publique de secours", "Une adresse IPv6 Link-Local"], "correct": [0], "explain": "Lorsqu'un hôte configuré en DHCP dynamique ne reçoit aucune réponse du réseau, le mécanisme APIPA (Microsoft) lui attribue une adresse privée temporaire dans la plage de secours de couche 3 (169.254.0.0/16)."},
+            {"q": "Quel standard de chiffrement Wi-Fi est aujourd'hui considéré comme obsolète et hautement vulnérable ?", "options": ["WPA2", "WPA3", "WEP", "AES"], "correct": [2], "explain": "Le chiffrement WEP (Wired Equivalent Privacy) souffre de faiblesses cryptographiques majeures et peut aujourd'hui être craqué en quelques secondes par des outils basiques de sécurité."},
+            {"q": "Comment appelle-t-on la fragmentation d'un réseau IP de taille variable ?", "options": ["VLSM (Variable Length Subnet Masking)", "CIDR", "NAT", "PAT"], "correct": [0], "explain": "VLSM permet de s'assurer de structurer les sous-réseaux avec différents masques selon les besoins spécifiques de chaque segment, optimisant au maximum l'exploitation de l'espace d'adressage IP."},
+            {"q": "Quel protocole est utilisé pour synchroniser l'heure des équipements réseau ?", "options": ["NTP", "FTP", "SNMP", "SMTP"], "correct": [0], "explain": "NTP (Network Time Protocol) synchronise de manière extrêmement précise les horloges locales des serveurs et équipements réseau actifs via le réseau."},
+            {"q": "Quel champ d'un paquet IPv4 est décrémenté par chaque routeur pour éviter les boucles infinies ?", "options": ["TTL (Time To Live)", "Header Checksum", "Identification", "Protocol"], "correct": [0], "explain": "Le champ TTL (Time to Live) empêche les paquets de tourner à l'infini dans une boucle physique en se décrémentant de 1 à chaque passage de routeur (hop). À zéro, le paquet est détruit et un paquet d'erreur ICMP est renvoyé."},
+            {"q": "Quelle est la taille d'un en-tête IPv4 minimal (sans option) ?", "options": ["20 octets", "40 octets", "64 octets", "1500 octets"], "correct": [0], "explain": "L'en-tête standard minimal IPv4 de couche 3 fait exactement 20 octets (alors que celui d'IPv6 est fixe à 40 octets)."},
+            {"q": "Qu'est-ce que l'utilité du protocole ICMP ?", "options": ["Transporter des fichiers de configuration", "Fournir des rapports d'erreurs et des informations de diagnostic réseau", "Attribuer des VLANs dynamiquement", "Résoudre les adresses MAC"], "correct": [1], "explain": "Le protocole ICMP (Internet Control Message Protocol) est principalement employé pour tester l'accessibilité réseau et diagnostiquer les erreurs de routage."},
+            {"q": "Quel protocole fonctionne au niveau de la couche 3 (Réseau) du modèle OSI ?", "options": ["TCP", "IP", "Ethernet", "UDP"], "correct": [1], "explain": "Le protocole IP (Internet Protocol) opère en Couche 3 pour gérer l'adressage et le routage logique des paquets."},
+            {"q": "Quel port standard par défaut utilise le protocole sécurisé SSH ?", "options": ["21", "22", "23", "80"], "correct": [1], "explain": "SSH (Secure Shell) utilise par défaut le port TCP 22 pour établir ses connexions chiffrées distantes."},
+            {"q": "Quels ports sont associés au fonctionnement du protocole de transfert de fichiers sécurisé SFTP ?", "options": ["Port TCP 20 et 21", "Port UDP 69", "Port TCP 22", "Port TCP 443"], "correct": [2], "explain": "Contrairement au FTPS (qui utilise le protocole FTP sur SSL), le SFTP est un sous-système de SSH et utilise donc exclusivement le port TCP 22."},
+            {"q": "Dans une trame Ethernet, à quoi sert le champ FCS (Frame Check Sequence) ?", "options": ["À indiquer la priorité de la trame", "À détecter les erreurs de transmission via un calcul de redondance cyclique (CRC)", "À spécifier le protocole de couche supérieure", "À marquer le début de la trame"], "correct": [1], "explain": "Le FCS se situe à la fin de la trame. Il contient une valeur de vérification (CRC) permettant au commutateur ou à la carte réseau de s'assurer que la trame n'a pas été altérée durant son transport."},
+            // NOUVELLES QUESTIONS INTERMÉDIAIRE (Total : 35)
+            {"q": "Quelle méthode d'accès au média est utilisée par l'Ethernet filaire (802.3) ?", "options": ["CSMA/CA", "CSMA/CD", "Token Passing", "TDMA"], "correct": [1], "explain": "L'Ethernet filaire utilise CSMA/CD (Collision Detection) pour détecter si deux machines émettent en même temps, afin de réémettre après un court délai aléatoire."},
+            {"q": "Quel type de câble réseau paires torsadées intègre un blindage général par feuille d'aluminium, sans blindage par paire ?", "options": ["U/UTP", "F/UTP", "S/FTP", "U/FTP"], "correct": [1], "explain": "F/UTP (Foiled/Unshielded Twisted Pairs) possède une feuille d'aluminium globale entourant l'ensemble des 4 paires non blindées individuellement."},
+            {"q": "Quelle est la fonction d'une ACL (Access Control List) standard sur un routeur ?", "options": ["Filtrer le trafic uniquement sur la base de l'adresse IP source", "Filtrer le trafic selon les ports TCP/UDP", "Analyser le contenu applicatif des paquets", "Attribuer des priorités de QoS"], "correct": [0], "explain": "Les ACL standards (généralement numérotées de 1 à 99 sur Cisco) filtrent les paquets uniquement en analysant l'adresse IP source."},
+            {"q": "Dans le modèle OSI, quelle couche gère l'établissement, le maintien et la fin des dialogues applicatifs ?", "options": ["Couche Application", "Couche Session", "Couche Transport", "Couche Présentation"], "correct": [1], "explain": "La couche Session (Couche 5) est chargée de la synchronisation et de la gestion des sessions d'échange entre les applications distantes."},
+            {"q": "Quelle est la plage valide d'adresses IP privées de classe C selon la RFC 1918 ?", "options": ["192.168.0.0 à 192.168.255.255", "192.169.0.0 à 192.169.255.255", "172.16.0.0 à 172.31.255.255", "10.0.0.0 à 10.255.255.255"], "correct": [0], "explain": "Le bloc privé de classe C s'étend strictement de 192.168.0.0 à 192.168.255.255 (soit un masque /16 global)."},
+            {"q": "Quel port utilise par défaut le protocole non sécurisé Telnet ?", "options": ["21", "22", "23", "25"], "correct": [2], "explain": "Telnet utilise le port TCP 23. Tout son trafic (y compris les mots de passe) transite de manière vulnérable en clair sur le réseau."},
+            {"q": "Qu'est-ce que le protocole HTTPS utilise pour chiffrer les sessions de navigation ?", "options": ["Des clés de chiffrement uniquement symétriques", "Le protocole TLS/SSL", "L'algorithme MD5 seul", "Des tunnels de couche 2"], "correct": [1], "explain": "HTTPS encapsule le trafic HTTP standard dans une couche de chiffrement gérée par le protocole TLS (Transport Layer Security, successeur de SSL)."},
+            {"q": "Comment se nomme l'unité de données de protocole (PDU) manipulée au niveau de la couche 2 (Liaison) ?", "options": ["Le Paquet", "Le Segment", "La Trame", "Le Bit"], "correct": [2], "explain": "En Couche 2, l'unité s'appelle une Trame (Frame). (En couche 3 c'est un Paquet, et en couche 4 un Segment)."},
+            {"q": "Sur quel support physique l'atténuation du signal est-elle la plus faible sur de très longues distances ?", "options": ["Câble coaxial", "Paires torsadées Catégorie 6", "Fibre optique monomode", "Fibre optique multimode"], "correct": [2], "explain": "La fibre monomode (SMF) utilise un cœur très fin et un signal laser direct, ce qui minimise la dispersion lumineuse et permet des liaisons sur des dizaines de kilomètres sans répéteur."},
+            {"q": "Quel protocole de messagerie permet de synchroniser et de laisser les e-mails stockés sur le serveur ?", "options": ["POP3", "IMAP", "SMTP", "FTP"], "correct": [1], "explain": "IMAP (Internet Message Access Protocol) permet de manipuler les dossiers et e-mails directement sur le serveur, assurant une synchronisation multi-appareils (contrairement à POP3 qui télécharge et supprime par défaut)."}
+        ],
+        expert: [
+            {"q": "Quel protocole de routage dynamique externe utilise le port TCP 179 pour établir ses sessions de voisinage ?", "options": ["OSPF", "EIGRP", "RIPng", "BGP (Border Gateway Protocol)"], "correct": [3], "explain": "BGP (Border Gateway Protocol), utilisé pour interconnecter les systèmes autonomes (AS) sur Internet, s'appuie sur une liaison de transport fiable TCP de couche 4 établie sur le port 179."},
+            {"q": "En IPv6, quel mécanisme remplace le protocole ARP (Address Resolution Protocol) d'IPv4 ?", "options": ["ICMPv6 Neighbour Discovery Protocol (NDP)", "DHCPv6 stateless", "MLD (Multicast Listener Discovery)", "Anycast Routing"], "correct": [0], "explain": "En IPv6, les fonctions d'association logique-physique d'ARP sont remplacées par le protocole NDP (Neighbour Discovery Protocol) qui utilise des messages ICMPv6 de type de sollicitation de voisins."},
+            {"q": "Dans MPLS (Multiprotocol Label Switching), quel component est responsable de la distribution des labels entre les routeurs ?", "options": ["LDP (Label Distribution Protocol)", "BGP", "OSPF-TE", "RSVP-TE"], "correct": [0], "explain": "LDP est le protocole de couche réseau standard utilisé par les équipements pour distribuer de manière unifiée les labels nécessaires à la commutation de flux MPLS."},
+            {"q": "Quel protocole est utilisé pour acheminer du trafic de multidiffusion (Multicast) entre différents routeurs ?", "options": ["PIM (Protocol Independent Multicast)", "IGMP", "OSPF", "BGP"], "correct": [0], "explain": "PIM est le protocole de routage Multicast de référence configuré sur les routeurs de cœur pour bâtir des arbres de distribution de flux multimédia. IGMP, quant à lui, fonctionne uniquement localement."},
+            {"q": "Quel standard définit le protocole MSTP (Multiple Spanning Tree Protocol) ?", "options": ["802.1D", "802.1w", "802.1s", "802.1Q"], "correct": [2], "explain": "La norme MSTP de couche 2, qui permet d'associer plusieurs VLANs à une seule instance STP logique pour économiser les cycles processeur des commutateurs, est régie par la norme IEEE 802.1s."},
+            {"q": "Qu'est-ce que l'ID de zone (Area ID) 0.0.0.0 représente dans une configuration de routage OSPF ?", "options": ["L'aire de backbone (Zone 0)", "Une zone d'extrémité (Stub Area)", "Un routeur virtuel de secours", "Une adresse IP invalide"], "correct": [0], "explain": "Dans OSPF, la zone principale ou zone de backbone (Aire 0) peut être notée de manière équivalente sous forme d'adresse IP 0.0.0.0."},
+            {"q": "En IPv6, quelle adresse correspond à l'adresse de multidiffusion (multicast) de tous les routeurs sur le lien local ?", "options": ["ff02::1", "ff02::2", "fe80::1", "ff02::5"], "correct": [1], "explain": "L'adresse de Multicast ff02::2 cible tous les équipements jouant un rôle de passerelle ou de routeur sur le segment local. (ff02::1 correspond à tous les hôtes IPv6 actifs)."},
+            {"q": "Quel protocole de routage utilise l'algorithme DUAL (Diffusing Update Algorithm) ?", "options": ["EIGRP", "OSPF", "BGP", "IS-IS"], "correct": [0], "explain": "EIGRP (Enhanced Interior Gateway Routing Protocol) s'appuie sur l'algorithme DUAL de Cisco pour obtenir une convergence extrêmement rapide du réseau sans aucune boucle."},
+            {"q": "Quelle attaque de couche 2 consiste à saturer la table d'adresses CAM d'un switch avec de fausses adresses MAC ?", "options": ["MAC Flooding", "ARP Poisoning", "DHCP Starvation", "VLAN Hopping"], "correct": [0], "explain": "Le MAC Flooding vise à saturer la table CAM de commutation en y injectant massivement des adresses d'hôtes invalides. Une fois saturé, le switch adopte un comportement dégradé similaire à un hub."},
+            {"q": "Quelle est la taille par défaut du MTU (Maximum Transmission Unit) standard pour une trame Ethernet ?", "options": ["1492 octets", "1500 octets", "1518 octets", "9000 octets"], "correct": [1], "explain": "Le standard Ethernet IEEE définit la taille de l'unité de transmission maximale (MTU) à 1500 octets de charge utile IP par trame."},
+            {"q": "Quel protocole de sécurité de couche 2 permet d'authentifier des utilisateurs ou appareils se connectant à un port physique de switch ?", "options": ["802.1X", "IPsec", "HTTPS", "WPA2-Enterprise"], "correct": [0], "explain": "La norme IEEE 802.1X fournit un cadre d'authentification réseau basé sur les ports physiques ou sans fil (généralement couplé à un serveur de politiques RADIUS/EAP)."},
+            {"q": "Dans une infrastructure SD-WAN, quel plan (plane) est responsable de la gestion centralisée de la configuration et des politiques ?", "options": ["Data Plane", "Control Plane", "Management Plane", "Orchestration Plane"], "correct": [2], "explain": "Le Management Plane (ou plan de gestion) centralise la configuration logicielle et la définition globale de politiques d'infrastructure pour l'ensemble du réseau SD-WAN."},
+            {"q": "Quelle est la fonction d'un message BGP de type 'KEEPALIVE' ?", "options": ["Transporter les nouveaux préfixes de routage", "Maintenir active la session BGP et réinitialiser le Hold Timer", "Signaler une erreur critique et fermer la connexion TCP", "Négocier les paramètres d'ouverture de la session"], "correct": [1], "explain": "Les messages Keepalive ne contiennent aucune donnée de routage. Ils sont envoyés périodiquement (toutes les 60 secondes par défaut) pour prouver au voisin que le lien est fonctionnel afin de ne pas expirer la session."},
+            {"q": "Dans le protocole OSPF, quel type d'annonce LSA (Link State Advertisement) est généré par un routeur ABR pour annoncer des routes internes vers une autre zone ?", "options": ["LSA Type 1 (Router LSA)", "LSA Type 2 (Network LSA)", "LSA Type 3 (Summary LSA)", "LSA Type 5 (AS External LSA)"], "correct": [2], "explain": "Les LSA de Type 3 (Summary LSAs) sont créés exclusivement par les routeurs ABR (Area Border Router) pour propager les informations de sous-réseaux d'une zone vers le reste du domaine OSPF."},
+            {"q": "Quelle est la principale différence entre le protocole CHAP et le protocole PAP lors d'une authentification PPP ?", "options": ["PAP chiffre les mots de passe, CHAP les envoie en clair", "CHAP utilise un mécanisme de défi/réponse cryptographique (Challenge) sans jamais transmettre le mot de passe sur le lien", "PAP est un protocole de couche 4, CHAP appartient à la couche 3", "CHAP a été conçu pour remplacer les serveurs RADIUS"], "correct": [1], "explain": "PAP transmet les identifiants en texte clair, ce qui est peu sécurisé. CHAP utilise MD5 avec un système de nonce/défi périodique, empêchant ainsi les attaques par rejeu de mots de passe."},
+            {"q": "Quel mécanisme de sécurité réseau applique un filtrage strict en inspectant l'état des connexions de la couche 4 (Stateful Inspection) ?", "options": ["Un routeur configuré avec une ACL standard", "Un pare-feu à inspection d'état (Stateful Firewall)", "Un concentrateur de VPN MPLS", "Un commutateur équipé du port-security"], "correct": [1], "explain": "Un pare-feu Stateful ne se contente pas d'analyser les paquets isolés. Il mémorise l'état des sessions (ex. poignée de main TCP à trois voies) pour autoriser automatiquement les paquets de retour légitimes."},
+            {"q": "Dans l'architecture SD-WAN, à quoi sert l'élément appelé le 'Control Plane' (Plan de contrôle) ?", "options": ["À acheminer physiquement les bits sur les câbles", "À centraliser la logique de routage et l'orchestration des politiques réseau", "À stocker la table CAM des adresses MAC", "À alimenter les équipements réseau via PoE"], "correct": [1], "explain": "Les architectures SDN/SD-WAN séparent le Data Plane (qui transfère les paquets) du Control Plane. Le Control Plane centralisé permet de définir de manière logicielle et globale comment le trafic doit être géré à travers tout le réseau."},
+            // NOUVELLES QUESTIONS EXPERT (Total : 35)
+            {"q": "Quelle est la valeur numérique de la distance administrative par défaut d'une route statique sous l'OS de Cisco ?", "options": ["0", "1", "5", "110"], "correct": [1], "explain": "Par défaut, une route statique possède une distance administrative de 1, ce qui la rend prioritaire sur tous les protocoles de routage dynamique (ex. OSPF à 110). Seule une route directement connectée (valeur 0) est supérieure."},
+            {"q": "Qu'est-ce qu'une route flottante (Floating Static Route) ?", "options": ["Une route instable qui change constamment", "Une route statique de secours configurée avec une distance administrative supérieure à celle du lien principal", "Une route redistribuée automatiquement dans BGP", "Une route dédiée au trafic Multicast"], "correct": [1], "explain": "Une route flottante est une route statique configurée intentionnellement avec une distance administrative élevée (ex. 150). Elle reste invisible dans la table de routage tant que le protocole principal (ex. OSPF à 110) fonctionne, et s'active immédiatement si ce dernier tombe."},
+            {"q": "Quel algorithme de prévention des boucles est introduit spécifiquement avec le protocole RSTP (802.1w) pour remplacer les timers passifs du STP classique ?", "options": ["L'algorithme de Dijkstra", "Le mécanisme de Proposition/Accord (Proposal/Agreement handshake)", "L'algorithme de Bellman-Ford", "Le Split-Horizon"], "correct": [1], "explain": "RSTP (Rapid STP) s'affranchit des longs délais d'attente passifs de 30 secondes grâce à un mécanisme actif de poignée de main (Proposal/Agreement) entre commutateurs directs, permettant une convergence en quelques millisecondes."},
+            {"q": "Dans une trame Ethernet taggée 802.1Q, sur combien de bits est codé le VLAN ID (VID) ?", "options": ["8 bits", "12 bits", "16 bits", "24 bits"], "correct": [1], "explain": "Le champ VID fait exactement 12 bits, ce qui explique la limite mathématique maximale de 4096 VLANs configurables ($2^{12} = 4096$) dans les infrastructures réseau traditionnelles."},
+            {"q": "Quel type de zone OSPF (OSPF Area) n'accepte aucun LSA de type 3, 4 ou 5 externes, sauf une route par défaut générée par son ABR ?", "options": ["Stub Area", "Totally Stubby Area", "Not-So-Stubby Area (NSSA)", "Backbone Area"], "correct": [1], "explain": "Une zone de type 'Totally Stubby' bloque à la fois les routes externes (LSA 5) et les routes inter-zones (LSA 3 et 4) pour alléger au maximum la table de routage des routeurs internes, ne laissant qu'une route par défaut."},
+            {"q": "Lors de l'établissement d'un tunnel de sécurité IPSec, à quoi sert spécifiquement la Phase 1 du protocole IKE ?", "options": ["À transférer les données utilisateur cryptées", "À négocier un canal sécurisé bidirectionnel et authentifié entre les deux passerelles (ISAKMP SA)", "À créer la table de routage chiffrée", "À vérifier l'en-tête FCS"], "correct": [1], "explain": "La Phase 1 d'IKE (Internet Key Exchange) sert uniquement à authentifier les deux routeurs partenaires et à créer un tunnel de gestion sécurisé temporaire. C'est lors de la Phase 2 que les clés de chiffrement des données utilisateur (IPSec SAs) sont créées."},
+            {"q": "Quelle extension du protocole NAT permet de modifier également le port source TCP/UDP d'un paquet en plus de son adresse IP ?", "options": ["Static NAT", "Dynamic NAT", "PAT (Port Address Translation / NAT Overload)", "NAT64"], "correct": [2], "explain": "Le PAT (ou NAT Overload) utilise les numéros de ports de la couche 4 pour mapper des milliers de machines internes privées sur une unique adresse IP publique."},
+            {"q": "Dans un en-tête de paquet IPv4, quelle fonctionnalité avancée offre le champ DSCP (Differentiated Services Code Point) ?", "options": ["La fragmentation des paquets", "Le marquage des paquets pour appliquer des règles de qualité de service (QoS)", "Le chiffrement de l'en-tête", "La détection automatique d'attaques"], "correct": [1], "explain": "Le DSCP remplace l'ancien champ ToS (Type of Service). Il utilise 6 bits pour classifier les paquets (ex. Voix sur IP, trafic web) afin que les routeurs appliquent des priorités de file d'attente."},
+            {"q": "Quel type d'adresse IPv6 est identifié par le préfixe unique `fe80::/10` ?", "options": ["Adresse Globale Unicast (GUA)", "Adresse Unique Local (ULA)", "Adresse Link-Local", "Adresse Multicast"], "correct": [2], "explain": "Les adresses Link-Local (liens locaux), commençant toujours par `fe80`, sont générées automatiquement par chaque interface IPv6 pour communiquer uniquement au sein du même segment local."},
+            {"q": "Quelle est la fonction essentielle d'une ACL 'réflexive' (Reflexive ACL) ?", "options": ["Bloquer toutes les requêtes DNS", "Autoriser dynamiquement le trafic de retour uniquement si la session a été initiée depuis l'intérieur du réseau", "Dupliquer les paquets vers un serveur syslog", "Empêcher le spoofing MAC"], "correct": [1], "explain": "Une ACL réflexive examine les sessions sortantes et ouvre temporairement un port de retour spécifique pour les paquets réponses légitimes. C'est l'ancêtre du filtrage à inspection d'état (Stateful)."},
+            {"q": "En ingénierie BGP, qu'est-ce qu'un 'Route Reflector' (Réflecteur de routes) ?", "options": ["Un routeur défectueux qui renvoie les paquets en boucle", "Un mécanisme iBGP permettant de s'affranchir de la règle de 'Full-Mesh' en centralisant la redistribution des routes", "Un pare-feu applicatif BGP", "Un miroir de stockage des configurations"], "correct": [1], "explain": "La règle de l'iBGP exige que tous les routeurs internes soient interconnectés entre eux (Full-Mesh). Un Route Reflector élimine cette lourde contrainte en autorisant certains routeurs désignés à répéter les routes apprises aux autres membres."},
+            {"q": "Quelle technologie d'encapsulation de couche 3 permet de créer un tunnel virtuel point à point non chiffré au-dessus d'un réseau IP ?", "options": ["IPSec", "GRE (Generic Routing Encapsulation)", "L2TP", "QinQ"], "correct": [1], "explain": "Le protocole GRE développé par Cisco encapsule une grande variété de protocoles réseau dans des paquets IP point à point. Il n'offre aucun chiffrement natif, mais est souvent couplé à IPSec."},
+            {"q": "Dans le protocole LACP (802.3ad), à quoi sert le mécanisme d'agrégation de liens ?", "options": ["À chiffrer deux liens physiques", "À regrouper plusieurs interfaces physiques en un seul lien logique pour augmenter la bande passante et offrir de la redondance", "À distribuer des adresses IP", "À bloquer les ports de switch"], "correct": [1], "explain": "LACP (Link Aggregation Control Protocol) permet de fusionner plusieurs câbles Ethernet actifs (ex. 4 liens de 1 Gbps) en une seule interface logique de 4 Gbps, tout en gérant la tolérance aux pannes."},
+            {"q": "Dans l'architecture de sécurité du protocole 802.1X, quel rôle joue spécifiquement le commutateur réseau ?", "options": ["Le Supplicant", "L'Authentificateur (Authenticator)", "Le Serveur d'authentification (Authentication Server)", "L'Autorité de certification"], "correct": [1], "explain": "Le commutateur (ou la borne Wi-Fi) est l'Authentificateur. Il bloque l'accès au réseau et sert d'intermédiaire transparent entre l'utilisateur qui demande l'accès (le Supplicant) et le serveur qui valide les droits (le serveur RADIUS)."},
+            {"q": "Quelle attaque consiste à usurper l'identité du serveur DHCP légitime pour distribuer de fausses passerelles par défaut aux clients ?", "options": ["DHCP Starvation", "Rogue DHCP Server / DHCP Spoofing", "ARP Poisoning", "SYN Flood"], "correct": [1], "explain": "L'attaque par serveur DHCP pirate (Rogue DHCP) permet à l'attaquant de distribuer sa propre IP comme passerelle par défaut ou serveur DNS aux machines du réseau afin d'intercepter tout leur trafic (Man-in-the-Middle)."},
+            {"q": "Quelle technologie de couche 2 permet d'ajouter un second tag 802.1Q (Double Tagging) pour transporter les VLANs de clients à travers un réseau d'opérateur ?", "options": ["VXLAN", "QinQ (802.1ad)", "MPLS", "STP Multi-instance"], "correct": [1], "explain": "La norme IEEE 802.1ad, appelée QinQ, ajoute un en-tête VLAN externe (fournisseur) par-dessus l'en-tête VLAN interne (client), permettant d'isoler le trafic de différents clients au sein de l'infrastructure de l'opérateur."},
+            {"q": "Quelle métrique est utilisée par défaut par le protocole de routage IS-IS pour évaluer la qualité d'un chemin ?", "options": ["Le nombre de sauts (Hops)", "Le coût arbitraire par défaut (Narrow/Wide metric)", "La bande passante et le délai combinés", "La charge de l'interface"], "correct": [1], "explain": "Contrairement à OSPF qui calcule le coût basé automatiquement sur la bande passante, IS-IS affecte par défaut un coût fixe (généralement 10) à toutes ses interfaces, nécessitant une configuration manuelle de la métrique par l'administrateur."},
+            {"q": "Dans l'architecture Cisco SDN ACI ou Cloud, que signifie le terme 'Underlay Network' ?", "options": ["Le réseau logique configuré en overlay", "L'infrastructure physique réelle (câbles, commutateurs physiques) assurant le transport des paquets encapsulés", "Le panneau d'administration web", "Les machines virtuelles"], "correct": [1], "explain": "L'Underlay désigne le réseau de transport physique sous-jacent (souvent configuré en topologie Spine-Leaf avec un protocole de routage robuste comme l'IS-IS ou BGP) sur lequel viennent s'appuyer les tunnels logiciels (Overlay)."},
+            {"q": "Quelle est la fonction de la technologie Cisco 'Port Security' configurée avec l'option 'Sticky' ?", "options": ["Empêcher la poussière d'entrer dans le port", "Apprendre dynamiquement l'adresse MAC connectée au port et l'enregistrer de manière permanente dans la configuration courante", "Bloquer le routage IP", "Chiffrer le trafic du port"], "correct": [1], "explain": "L'option 'Sticky' lit l'adresse MAC du premier équipement connecté au port physique et l'écrit directement dans la configuration de l'appareil. Si une machine avec une autre adresse MAC se branche ensuite, le port se coupe automatiquement (Shutdown)."},
+            {"q": "Quelle est la taille totale en bits d'une adresse IPv6 ?", "options": ["48 bits", "64 bits", "128 bits", "256 bits"], "correct": [2], "explain": "Une adresse IPv6 est codée sur 128 bits (soit 16 octets), ce qui résout définitivement la pénurie d'adresses IPv4 en offrant environ $3,4 \times 10^{38}$ adresses uniques."},
+            {"q": "Dans le protocole TCP, à quoi sert le mécanisme de la 'Fenêtre Glissante' (Sliding Window) ?", "options": ["À chiffrer les segments", "À contrôler le flux en ajustant de manière dynamique la quantité de données que le récepteur peut accepter avant d'envoyer un accusé de réception", "À fragmenter les paquets de couche 3", "À modifier les ports de destination"], "correct": [1], "explain": "La fenêtre glissante évite l'engorgement du récepteur. Elle permet à l'émetteur d'envoyer un lot continu de données. Si le réseau est stable, la taille de la fenêtre augmente; si des paquets sont perdus, elle rétrécit."},
+            {"q": "Quel protocole ouvert et standardisé est utilisé pour l'échange automatique d'indicateurs de cybermenaces (Cyber Threat Intelligence) au niveau applicatif ?", "options": ["OpenFlow", "STIX / TAXII", "NetFlow", "SNMPv3"], "correct": [1], "explain": "STIX (Structured Threat Information eXpression) est le format structuré de données et TAXII (Trusted Automated eXchange of Intelligence Information) est le protocole de transport applicatif permettant aux outils de sécurité d'échanger des flux de cybermenaces de manière automatisée."},
+            {"q": "Dans une architecture réseau Zero Trust, quel est le principe fondamental appliqué vis-à-vis des utilisateurs internes ?", "options": ["Faire confiance par défaut à tous les équipements du LAN", "Ne jamais faire confiance, toujours vérifier (Never trust, always verify), quel que soit l'emplacement de l'hôte", "Utiliser uniquement des mots de passe complexes", "Désactiver tous les pare-feux"], "correct": [1], "explain": "Le modèle Zero Trust considère qu'aucune confiance ne doit être accordée a priori, même si l'appareil est connecté physiquement à l'intérieur des locaux de l'entreprise. Chaque accès fait l'objet d'une authentification et d'une vérification continue des droits."}
+        ]
+    };
+
+    let state = {
+        currentLevel: 'debutant',
+        currentIndex: 0,
+        unlockedLevels: ['debutant'],
+        completedScores: {}, 
+        selectedAnswers: [], 
+        runScores: [],       
+        runUserAnswers: [],  
+        isAnswered: false,
+        theme: 'light',
+        
+        // Persistence for current session
+        sessionStartTime: Date.now(),
+        lastActiveTime: Date.now(),
+        
+        // Save current state to sessionStorage for recovery
+        saveCurrent() {
+            try {
+                sessionStorage.setItem('quiz_current_session', JSON.stringify({
+                    level: this.currentLevel,
+                    index: this.currentIndex,
+                    selectedAnswers: this.selectedAnswers,
+                    runScores: this.runScores,
+                    runUserAnswers: this.runUserAnswers,
+                    isAnswered: this.isAnswered,
+                    timestamp: Date.now()
+                }));
+            } catch (e) {
+                console.warn('Could not save session state:', e);
+            }
+        },
+        
+        // Restore current state from sessionStorage
+        restoreCurrent() {
+            try {
+                const saved = sessionStorage.getItem('quiz_current_session');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    // Only restore if session is less than 30 minutes old
+                    if (Date.now() - parsed.timestamp < 30 * 60 * 1000) {
+                        this.currentLevel = parsed.level;
+                        this.currentIndex = parsed.index;
+                        this.selectedAnswers = parsed.selectedAnswers || [];
+                        this.runScores = parsed.runScores || [];
+                        this.runUserAnswers = parsed.runUserAnswers || [];
+                        this.isAnswered = parsed.isAnswered;
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not restore session state:', e);
+            }
+            return false;
+        }
+    };
+
+    const compliments = [
+        "✨ Excellent travail ! Continue comme ça !",
+        "🎯 Dans le mille ! Tu maîtrises le sujet !",
+        "🚀 Impressionnant ! Tu as l'étoffe d'un Network Engineer !",
+        "💪 Bien joué ! Réponse parfaite !",
+        "⭐ Magnifique ! Ta préparation porte ses fruits !"
+    ];
+
+    let musicEnabled = true;
+    let backgroundAudio = null;
+    let musicVolume = 0.35;
+    let protectionTimer = null;
+    let autoplayRetryAttached = false;
+
+    function showProtectionNotice() {
+        const overlay = document.getElementById('protection-overlay');
+        if (!overlay) return;
+        overlay.style.display = 'flex';
+        clearTimeout(protectionTimer);
+        protectionTimer = setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 1200);
+    }
+
+    function attachProtectionHandlers() {
+        document.addEventListener('copy', (event) => {
+            event.preventDefault();
+            showProtectionNotice();
+        });
+        document.addEventListener('cut', (event) => {
+            event.preventDefault();
+            showProtectionNotice();
+        });
+        document.addEventListener('contextmenu', (event) => {
+            event.preventDefault();
+        });
+        document.addEventListener('keydown', (event) => {
+            const captureKeys = ['c', 'C', 's', 'S', 'p', 'P'];
+            if ((event.ctrlKey || event.metaKey) && captureKeys.includes(event.key)) {
+                event.preventDefault();
+                showProtectionNotice();
+            }
+            if (event.key === 'PrintScreen') {
+                event.preventDefault();
+                showProtectionNotice();
+            }
+        });
+        window.addEventListener('blur', () => {
+            document.body.classList.add('protection-active');
+        });
+        window.addEventListener('focus', () => {
+            document.body.classList.remove('protection-active');
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.body.classList.add('protection-active');
+            } else {
+                document.body.classList.remove('protection-active');
+            }
+        });
+    }
+
+    function toggleSettingsMenu() {
+        const menu = document.getElementById('settings-menu');
+        if (!menu) return;
+        menu.hidden = !menu.hidden;
+    }
+
+    document.addEventListener('click', (event) => {
+        const container = document.querySelector('.settings-menu-container');
+        if (!container) return;
+        if (!container.contains(event.target)) {
+            const menu = document.getElementById('settings-menu');
+            if (menu && !menu.hidden) {
+                menu.hidden = true;
+            }
+        }
+    });
+
+    function updateMusicButton() {
+        const button = domCache.musicToggle || document.getElementById('music-toggle');
+        const icon = domCache.musicIcon || document.getElementById('music-icon');
+        if (!button || !icon) return;
+        icon.className = musicEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+        button.title = musicEnabled ? 'Mettre la musique en pause' : 'Reprendre la musique';
+        const span = button.querySelector('span');
+        if (span) span.textContent = musicEnabled ? 'Musique' : 'Muette';
+    }
+
+    function setMusicVolume(value) {
+        const volume = Math.max(0, Math.min(1, Number(value) || 0));
+        musicVolume = volume;
+        const slider = domCache.musicVolume || document.getElementById('music-volume');
+        if (slider) {
+            slider.value = volume;
+        }
+        if (backgroundAudio) {
+            backgroundAudio.volume = volume;
+        }
+        localStorage.setItem('master_reseau_pro_music_volume', String(volume));
+    }
+
+    function startMusic() {
+        if (!musicEnabled) {
+            musicEnabled = true;
+            updateMusicButton();
+        }
+
+        if (!backgroundAudio) {
+            backgroundAudio = new Audio('music.wav');
+            backgroundAudio.loop = true;
+            backgroundAudio.volume = musicVolume;
+            backgroundAudio.preload = 'auto';
+        } else {
+            backgroundAudio.volume = musicVolume;
+        }
+
+        const playPromise = backgroundAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {}).catch(() => {
+                if (!autoplayRetryAttached) {
+                    autoplayRetryAttached = true;
+                    const retryPlayback = () => {
+                        if (backgroundAudio) {
+                            backgroundAudio.play().catch(() => {});
+                        }
+                    };
+                    document.addEventListener('pointerdown', retryPlayback, { once: true });
+                    document.addEventListener('keydown', retryPlayback, { once: true });
+                }
+            });
+        }
+        updateMusicButton();
+    }
+
+    function stopMusic() {
+        musicEnabled = false;
+        updateMusicButton();
+        if (backgroundAudio) {
+            backgroundAudio.pause();
+        }
+    }
+
+    function toggleMusic() {
+        if (musicEnabled) {
+            stopMusic();
+        } else {
+            startMusic();
+        }
+    }
+
+    window.onload = () => {
+        // Initialize DOM cache FIRST
+        domCache.init();
+        
+        // Charger la progression sauvegardée
+        const savedProgress = localStorage.getItem('master_reseau_pro_progression_v2');
+        if (savedProgress) {
+            try {
+                const parsed = JSON.parse(savedProgress);
+                state.unlockedLevels = parsed.unlockedLevels || ['debutant'];
+                state.completedScores = parsed.completedScores || {};
+            } catch (e) {
+                console.error("Erreur de lecture de la sauvegarde", e);
+            }
+        }
+
+        // Charger le thème
+        const savedTheme = localStorage.getItem('master_reseau_pro_theme') || 'light';
+        const savedVolume = localStorage.getItem('master_reseau_pro_music_volume');
+        setTheme(savedTheme);
+        if (savedVolume !== null) {
+            setMusicVolume(savedVolume);
+        }
+        attachProtectionHandlers();
+        updateMusicButton();
+        startMusic();
+
+        // Try to restore previous session first
+        const sessionRestored = state.restoreCurrent();
+        
+        const pendingAction = sessionStorage.getItem('quiz_pending_action');
+        const pendingLevel = sessionStorage.getItem('quiz_pending_level');
+        if (pendingAction && pendingLevel) {
+            if (pendingAction === 'restart' || pendingAction === 'start') {
+                state.currentLevel = pendingLevel;
+                state.currentIndex = 0;
+                state.runScores = [];
+                state.runUserAnswers = [];
+                state.isAnswered = false;
+                state.selectedAnswers = [];
+                state.saveCurrent();
+                sessionStorage.removeItem('quiz_pending_action');
+                sessionStorage.removeItem('quiz_pending_level');
+                if (domCache.welcomeScreen) domCache.welcomeScreen.style.display = 'none';
+                if (domCache.quizInterface) domCache.quizInterface.style.display = 'flex';
+                showQuizRunningView();
+                updateNavigationUI();
+                loadQuestion();
+            } else if (pendingAction === 'continue') {
+                state.currentLevel = pendingLevel;
+                state.currentIndex = 0;
+                state.runScores = [];
+                state.runUserAnswers = [];
+                state.isAnswered = false;
+                sessionStorage.removeItem('quiz_pending_action');
+                sessionStorage.removeItem('quiz_pending_level');
+                if (domCache.welcomeScreen) domCache.welcomeScreen.style.display = 'none';
+                if (domCache.quizInterface) domCache.quizInterface.style.display = 'flex';
+                loadQuestion();
+            }
+        } else if (sessionRestored) {
+            // If we restored a session, show the quiz interface
+            if (domCache.welcomeScreen) domCache.welcomeScreen.style.display = 'none';
+            if (domCache.quizInterface) domCache.quizInterface.style.display = 'flex';
+            showQuizRunningView();
+            loadQuestion();
+        } else if (window.location.hash === '#levels') {
+            if (domCache.welcomeScreen) domCache.welcomeScreen.style.display = 'none';
+            if (domCache.quizInterface) domCache.quizInterface.style.display = 'flex';
+            showLevelSelectionView();
+            history.replaceState(null, '', 'index.html');
+        }
+
+        updateNavigationUI();
+        updateGlobalProgress();
+        
+        // Add keyboard event listener for global shortcuts
+        document.addEventListener('keydown', handleGlobalKeyboard);
+    };
+
+    // Fonction lancée par le bouton d'accueil
+    function startQuiz() {
+        startMusic();
+        if (domCache.welcomeScreen) domCache.welcomeScreen.style.display = 'none';
+        if (domCache.quizInterface) domCache.quizInterface.style.display = 'flex';
+        showLevelSelectionView();
+        updateNavigationUI();
+    }
+
+    function showLevelSelectionView() {
+        const hint = document.getElementById('level-selection-hint');
+        const runView = domCache.quizRunningView || document.getElementById('quiz-running-view');
+        const resultView = domCache.quizResultView || document.getElementById('quiz-result-view');
+        if (hint) hint.style.display = 'block';
+        if (runView) runView.style.display = 'none';
+        if (resultView) resultView.style.display = 'none';
+    }
+
+    function showQuizRunningView() {
+        const hint = document.getElementById('level-selection-hint');
+        const runView = domCache.quizRunningView || document.getElementById('quiz-running-view');
+        const resultView = domCache.quizResultView || document.getElementById('quiz-result-view');
+        if (hint) hint.style.display = 'none';
+        if (runView) runView.style.display = 'block';
+        if (resultView) resultView.style.display = 'none';
+    }
+
+    // ============ Keyboard Navigation ============
+    function handleGlobalKeyboard(e) {
+        // Enter key: submit answer or continue
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const actionBtn = domCache.actionBtn;
+            if (actionBtn && !actionBtn.disabled) {
+                handleActionClick();
+            }
+        }
+        
+        // Escape: close settings menu
+        if (e.key === 'Escape' && domCache.settingsMenu) {
+            if (!domCache.settingsMenu.hidden) {
+                domCache.settingsMenu.hidden = true;
+            }
+        }
+        
+        // Number keys 1-9: quick select answer
+        if (!isNaN(parseInt(e.key)) && e.key !== '0') {
+            const optNum = parseInt(e.key);
+            if (!state.isAnswered && optNum <= (domCache.optionsContainer?.children.length || 0)) {
+                const option = domCache.optionsContainer?.children[optNum - 1];
+                if (option) {
+                    toggleSelectOption(option, optNum - 1);
+                }
+            }
+        }
+    }
+
+    // Helper to safely update text content
+    function safeSetText(element, text) {
+        if (element && typeof text === 'string') {
+            element.innerText = text;
+        }
+    }
+
+    // Helper to safely update HTML content
+    function safeSetHTML(element, html) {
+        if (element && typeof html === 'string') {
+            element.innerHTML = html;
+        }
+    }
+
+    // Helper to safely set styles
+    function safeSetStyle(element, property, value) {
+        if (element) {
+            element.style[property] = value;
+        }
+    }
+
+    // Helper to safely add/remove classes
+    function safeToggleClass(element, className, force) {
+        if (element) {
+            if (force !== undefined) {
+                element.classList.toggle(className, force);
+            } else {
+                element.classList.toggle(className);
+            }
+        }
+    }
+
+    function setTheme(theme) {
+        state.theme = theme;
+        document.body.setAttribute('data-theme', theme);
+        if (domCache.themeIcon) {
+            domCache.themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+        localStorage.setItem('master_reseau_pro_theme', theme);
+    }
+
+    function toggleTheme() {
+        setTheme(state.theme === 'light' ? 'dark' : 'light');
+    }
+
+    function updateGlobalProgress() {
+        const levels = ['debutant', 'intermediaire', 'expert'];
+        let totalCorrectAnswers = 0;
+        let totalQuestionsCount = 0;
+        
+        levels.forEach(lvl => {
+            totalQuestionsCount += quizDatabase[lvl].length;
+            if (state.completedScores[lvl] !== undefined) {
+                const scorePercent = state.completedScores[lvl];
+                const countCorrect = Math.round((scorePercent / 100) * quizDatabase[lvl].length);
+                totalCorrectAnswers += countCorrect;
+            }
+        });
+
+        const globalPercent = totalQuestionsCount > 0 ? Math.round((totalCorrectAnswers / totalQuestionsCount) * 100) : 0;
+
+        const globalPercentEl = domCache.globalPercent || document.getElementById('global-percent');
+        const globalFillEl = domCache.globalProgressFill || document.getElementById('global-progress-fill');
+        
+        if (globalPercentEl) {
+            globalPercentEl.innerText = `${globalPercent}% (${totalCorrectAnswers} / ${totalQuestionsCount})`;
+        }
+        if (globalFillEl) {
+            globalFillEl.style.width = `${globalPercent}%`;
+        }
+    }
+
+    function updateNavigationUI() {
+        const levels = ['debutant', 'intermediaire', 'expert'];
+        levels.forEach(lvl => {
+            const btn = document.getElementById('btn-' + lvl);
+            const lockIcon = document.getElementById('lock-' + lvl);
+            const badge = document.getElementById('badge-' + lvl);
+
+            if (state.currentLevel === lvl) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+
+            if (state.unlockedLevels.includes(lvl)) {
+                btn.classList.remove('locked');
+                if (lockIcon) lockIcon.style.display = 'none';
+
+                const score = state.completedScores[lvl];
+                const hasAttempt = score !== undefined;
+                const isPass = hasAttempt && score >= 70;
+
+                if (isPass) {
+                    btn.classList.add('passed');
+                    badge.innerText = `Réussi (${score}%)`;
+                    badge.style.background = 'var(--success-bg)';
+                    badge.style.color = 'var(--success)';
+                } else if (hasAttempt) {
+                    btn.classList.remove('passed');
+                    badge.innerText = `Échec (${score}%)`;
+                    badge.style.background = 'var(--danger-bg)';
+                    badge.style.color = 'var(--danger)';
+                } else {
+                    btn.classList.remove('passed');
+                    badge.innerText = 'En cours';
+                    badge.style.background = 'var(--border)';
+                    badge.style.color = 'var(--text-sub)';
+                }
+            } else {
+                btn.classList.add('locked');
+                if (lockIcon) lockIcon.style.display = 'block';
+                badge.innerText = 'Verrouillé';
+                badge.style.background = 'var(--border)';
+                badge.style.color = 'var(--text-sub)';
+            }
+        });
+    }
+
+    function switchLevel(level) {
+        if (!state.unlockedLevels.includes(level)) {
+            alert("⚠️ Niveau verrouillé ! Réussissez le niveau précédent avec au moins 70% pour débloquer.");
+            return;
+        }
+        sessionStorage.setItem('quiz_start_level', level);
+        window.location.href = 'quiz-start.html';
+    }
+
+    function loadQuestion() {
+        showQuizRunningView();
+        state.isAnswered = false;
+        state.selectedAnswers = [];
+        state.saveCurrent(); // Save current state for recovery
+
+        // Reset UX pour une meilleure clarté
+        const expBox = domCache.explanationArea || document.getElementById('explanation-area');
+        if (expBox) expBox.style.display = 'none';
+
+        const fb2 = domCache.feedbackArea || document.getElementById('feedback-area');
+        if (fb2) {
+            fb2.className = 'feedback';
+            fb2.style.display = 'none';
+        }
+
+        const restartBtn = domCache.restartBtn || document.getElementById('restart-btn');
+        if (restartBtn) restartBtn.style.display = 'none';
+
+        // Reset bouton validation
+        const actionBtn = domCache.actionBtn || document.getElementById('action-btn');
+        if (actionBtn) {
+            actionBtn.innerText = 'Valider la réponse';
+            actionBtn.style.display = 'flex';
+            actionBtn.setAttribute('aria-label', 'Valider la réponse sélectionnée');
+            actionBtn.disabled = true;
+            actionBtn.style.opacity = '0.6';
+            actionBtn.style.cursor = 'not-allowed';
+        }
+        updateActionButtonState();
+
+        const questions = quizDatabase[state.currentLevel];
+        if (!questions || !questions[state.currentIndex]) {
+            console.error('Question non trouvée');
+            return;
+        }
+        const q = questions[state.currentIndex];
+
+        const countTotal = questions.length;
+        const currentNum = state.currentIndex + 1;
+
+        const questionIndexLabel = domCache.questionIndexLabel || document.getElementById('question-index-label');
+        if (questionIndexLabel) {
+            questionIndexLabel.innerText = `Question ${currentNum} de ${countTotal}`;
+            questionIndexLabel.setAttribute('aria-live', 'polite');
+        }
+        
+        const pct = Math.round(((currentNum - 1) / countTotal) * 100);
+        const questionPctLabel = domCache.questionPctLabel || document.getElementById('question-pct-label');
+        if (questionPctLabel) {
+            questionPctLabel.innerText = `${pct}%`;
+        }
+        
+        const progressBarFill = domCache.progressBarFill || document.getElementById('progress-bar-fill');
+        if (progressBarFill) {
+            progressBarFill.style.width = `${pct}%`;
+        }
+
+        const badge = domCache.questionTypeBadge || document.getElementById('question-type-badge');
+        if (badge) {
+            if (q.correct.length > 1) {
+                badge.innerText = "Choix multiple";
+                badge.style.background = "var(--badge-bg)";
+                badge.style.color = "var(--badge-text)";
+                badge.setAttribute('aria-label', 'Sélectionnez une ou plusieurs bonnes réponses');
+            } else {
+                badge.innerText = "Choix unique";
+                badge.style.background = "var(--border)";
+                badge.style.color = "var(--text-main)";
+                badge.setAttribute('aria-label', 'Sélectionnez une bonne réponse');
+            }
+        }
+
+        const questionText = domCache.questionText || document.getElementById('question-text');
+        if (questionText) {
+            questionText.innerText = q.q;
+            questionText.setAttribute('role', 'region');
+            questionText.setAttribute('aria-label', 'Énoncé de la question');
+        }
+
+        const container = domCache.optionsContainer || document.getElementById('options-container');
+        if (container) {
+            container.innerHTML = '';
+            container.setAttribute('role', 'group');
+            container.setAttribute('aria-label', 'Options de réponse');
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+                div.role = 'button';
+                div.tabIndex = 0;
+                div.setAttribute('aria-pressed', 'false');
+                div.setAttribute('aria-label', `Option ${idx + 1}: ${opt}`);
+                div.onclick = () => toggleSelectOption(div, idx);
+                div.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleSelectOption(div, idx);
+                    }
+                };
+                div.innerHTML = `
+                    <div class="checkbox-sim" aria-hidden="true">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span>${opt}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        const fb = domCache.feedbackArea || document.getElementById('feedback-area');
+        if (fb) {
+            fb.className = 'feedback';
+            fb.style.display = 'none';
+            fb.setAttribute('aria-live', 'polite');
+            fb.setAttribute('aria-atomic', 'true');
+        }
+    }
+
+    function updateActionButtonState() {
+        const actionBtn = domCache.actionBtn || document.getElementById('action-btn');
+        if (!actionBtn) return;
+
+        const canValidate = !state.isAnswered && state.selectedAnswers.length > 0;
+        const canContinue = state.isAnswered;
+        const isEnabled = canValidate || canContinue;
+
+        actionBtn.disabled = !isEnabled;
+        actionBtn.style.opacity = isEnabled ? '1' : '0.6';
+        actionBtn.style.cursor = isEnabled ? 'pointer' : 'not-allowed';
+        actionBtn.setAttribute('aria-disabled', !isEnabled);
+        
+        // Update tooltip
+        if (canValidate) {
+            actionBtn.title = 'Appuyez sur Entrée ou cliquez pour valider (Raccourci: Entrée)';
+        }
+    }
+
+    function toggleSelectOption(element, index) {
+        if (state.isAnswered) return;
+        
+        const q = quizDatabase[state.currentLevel][state.currentIndex];
+        if (!q) return;
+        
+        if (q.correct.length > 1) {
+            // Multiple choice
+            const existIdx = state.selectedAnswers.indexOf(index);
+            if (existIdx > -1) {
+                state.selectedAnswers.splice(existIdx, 1);
+                element.classList.remove('selected');
+                element.setAttribute('aria-pressed', 'false');
+            } else {
+                state.selectedAnswers.push(index);
+                element.classList.add('selected');
+                element.setAttribute('aria-pressed', 'true');
+            }
+        } else {
+            // Single choice
+            const container = domCache.optionsContainer || document.getElementById('options-container');
+            if (container) {
+                const items = container.querySelectorAll('.option-item');
+                items.forEach(item => {
+                    item.classList.remove('selected');
+                    item.setAttribute('aria-pressed', 'false');
+                });
+            }
+            state.selectedAnswers = [index];
+            element.classList.add('selected');
+            element.setAttribute('aria-pressed', 'true');
+        }
+
+        state.saveCurrent(); // Save selection
+        updateActionButtonState();
+    }
+
+    function handleActionClick() {
+        const isShowingResult = document.getElementById('quiz-result-view').style.display === 'flex';
+        if (isShowingResult) {
+            handleActionClickAfterResult();
+        } else {
+            if (!state.isAnswered) {
+                validateAnswers();
+            } else {
+                moveToNext();
+            }
+        }
+    }
+
+    function validateAnswers() {
+        if (state.selectedAnswers.length === 0) {
+            alert("⚠️ Veuillez sélectionner au moins une option !");
+            return;
+        }
+
+        state.isAnswered = true;
+        const questions = quizDatabase[state.currentLevel];
+        const q = questions[state.currentIndex];
+
+        const actionBtn = document.getElementById('action-btn');
+        if (actionBtn) {
+            updateActionButtonState();
+        }
+
+
+        const userAnswersSorted = [...state.selectedAnswers].sort((a, b) => a - b);
+        const correctAnswersSorted = [...q.correct].sort((a, b) => a - b);
+
+        const isCorrect = JSON.stringify(userAnswersSorted) === JSON.stringify(correctAnswersSorted);
+        
+        state.runScores.push(isCorrect);
+
+        state.runUserAnswers.push([...state.selectedAnswers]); 
+
+        const fb = document.getElementById('feedback-area');
+        if (isCorrect) {
+            fb.className = "feedback correct-box show";
+            fb.innerHTML = `
+                <div class="feedback-icon"><i class="fas fa-check-circle"></i></div>
+                <div>
+                    <div class="feedback-title">Bonne réponse</div>
+                    <div class="feedback-text">Excellente analyse. Continuez ainsi.</div>
+                </div>`;
+            showEncouragement();
+        } else {
+            fb.className = "feedback incorrect-box show";
+            const correctTextList = q.correct.map(idx => q.options[idx]).join(", ");
+            fb.innerHTML = `
+                <div class="feedback-icon"><i class="fas fa-times-circle"></i></div>
+                <div>
+                    <div class="feedback-title">Réponse incorrecte</div>
+                    <div class="feedback-text">La bonne réponse était : <strong>${correctTextList}</strong></div>
+                </div>`;
+        }
+
+        const explanationBox = document.getElementById('explanation-area');
+        const explanationText = document.getElementById('explanation-text');
+        explanationText.innerText = q.explain || "Aucune explication disponible pour cette question.";
+        explanationBox.style.display = 'block';
+
+        const optionsList = document.querySelectorAll('.option-item');
+        optionsList.forEach((el, i) => {
+            el.classList.add('disabled');
+            if (q.correct.includes(i)) {
+                el.style.borderColor = "var(--success)";
+                el.style.background = "var(--success-bg)";
+                el.style.color = "var(--success)";
+            } else if (state.selectedAnswers.includes(i)) {
+                el.style.borderColor = "var(--danger)";
+                el.style.background = "var(--danger-bg)";
+                el.style.color = "var(--danger)";
+            }
+        });
+
+        const actionBtn2 = document.getElementById('action-btn');
+        if (actionBtn2) {
+            if (state.currentIndex === questions.length - 1) {
+                actionBtn2.innerText = "Terminer le niveau et voir le bilan";
+            } else {
+                actionBtn2.innerText = "Question suivante";
+            }
+        }
+
+    }
+
+    function showEncouragement() {
+        const toast = document.getElementById('encouragement-toast');
+        const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+        
+        toast.innerHTML = `<i class="fas fa-trophy"></i> <span>${randomCompliment}</span>`;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    function moveToNext() {
+        const questions = quizDatabase[state.currentLevel];
+        if (state.currentIndex < questions.length - 1) {
+            state.currentIndex++;
+            loadQuestion();
+        } else {
+            showLevelResults();
+        }
+    }
+
+    function showLevelResults() {
+        document.getElementById('quiz-running-view').style.display = 'none';
+        
+        const questions = quizDatabase[state.currentLevel];
+        const total = questions.length;
+        const correct = state.runScores.filter(x => x === true).length;
+        const percent = Math.round((correct / total) * 100);
+        const isPass = percent >= 70;
+        const levelLabel = {
+            debutant: 'Niveau Débutant',
+            intermediaire: 'Niveau Intermédiaire',
+            expert: 'Niveau Expert'
+        }[state.currentLevel] || state.currentLevel;
+        const message = isPass
+            ? `Félicitations ! Vous avez validé ce niveau avec ${percent}%. Vous pouvez maintenant poursuivre vers l’étape suivante.`
+            : `Le minimum de 70% requis n’a pas été atteint. Vous pouvez recommencer ce niveau ou revoir vos erreurs avant de retenter.`;
+
+        const payload = {
+            level: state.currentLevel,
+            levelLabel,
+            percent,
+            correct,
+            total,
+            isPass,
+            message
+        };
+        sessionStorage.setItem('quiz_result_payload', JSON.stringify(payload));
+
+        const offset = 440 - (440 * percent) / 100;
+        const fillCircle = document.getElementById('score-radial-fill');
+        fillCircle.style.strokeDashoffset = offset;
+
+        document.getElementById('score-radial-percent').innerText = `${percent}%`;
+        document.getElementById('result-level-title').innerText = `Résultats : ${levelLabel}`;
+        document.getElementById('stat-correct').innerText = `${correct} / ${total}`;
+
+        const statusBadge = document.getElementById('result-status-badge');
+        const messageEl = document.getElementById('result-message');
+
+        if (isPass) {
+            statusBadge.className = "result-badge pass";
+            statusBadge.innerText = "RÉUSSI (PASS)";
+            fillCircle.style.stroke = "var(--success)";
+            messageEl.innerText = message;
+            
+            if (state.currentLevel === 'debutant') {
+                unlockLevel('intermediaire');
+            } else if (state.currentLevel === 'intermediaire') {
+                unlockLevel('expert');
+            }
+            state.completedScores[state.currentLevel] = percent;
+        } else {
+            statusBadge.className = "result-badge fail";
+            statusBadge.innerText = "ÉCHOUÉ (FAIL)";
+            fillCircle.style.stroke = "var(--danger)";
+            messageEl.innerText = message;
+        }
+
+        saveProgression();
+        updateNavigationUI();
+        updateGlobalProgress(); 
+
+        generateDetailedReview(questions);
+
+        document.getElementById('quiz-result-view').style.display = 'flex';
+
+        const actionBtn = document.getElementById('action-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        actionBtn.style.display = 'flex';
+        restartBtn.style.display = 'inline-flex';
+
+        if (isPass) {
+            if (state.currentLevel === 'expert') {
+                actionBtn.innerText = "Rejouer le niveau Expert";
+            } else {
+                actionBtn.innerText = "Passer au Niveau Suivant";
+            }
+        } else {
+            actionBtn.innerText = "Recommencer le niveau";
+        }
+
+        window.location.href = 'result.html';
+    }
+
+    function generateDetailedReview(questions) {
+        const reviewContainer = document.getElementById('review-questions-container');
+        reviewContainer.innerHTML = '';
+
+        questions.forEach((q, qIndex) => {
+            const isCorrect = state.runScores[qIndex];
+            const userAnswers = state.runUserAnswers[qIndex] || [];
+
+            const reviewItem = document.createElement('div');
+            reviewItem.className = `review-item ${isCorrect ? 'correct-item' : 'incorrect-item'}`;
+
+            const statusLabel = isCorrect 
+                ? '<span style="color: var(--success); font-weight: bold;"><i class="fas fa-check-circle"></i> TROUVÉE (Correct)</span>' 
+                : '<span style="color: var(--danger); font-weight: bold;"><i class="fas fa-times-circle"></i> NON TROUVÉE (Incorrect)</span>';
+
+            let choicesHtml = '';
+            q.options.forEach((opt, optIndex) => {
+                let cssClass = '';
+                const isSelectedByUser = userAnswers.includes(optIndex);
+                const isCorrectOption = q.correct.includes(optIndex);
+
+                if (isSelectedByUser && isCorrectOption) {
+                    cssClass = 'user-correct'; 
+                } else if (isSelectedByUser && !isCorrectOption) {
+                    cssClass = 'user-wrong';   
+                } else if (!isSelectedByUser && isCorrectOption) {
+                    cssClass = 'correct-unselected'; 
+                }
+
+                choicesHtml += `
+                    <div class="review-choice ${cssClass}">
+                        ${optIndex + 1}. ${opt} ${isCorrectOption ? '✔️' : ''} ${isSelectedByUser ? '(Votre choix)' : ''}
+                    </div>
+                `;
+            });
+
+            reviewItem.innerHTML = `
+                <div class="review-item-header">
+                    <span>Question ${qIndex + 1}</span>
+                    <span>${statusLabel}</span>
+                </div>
+                <div class="review-q-text">${q.q}</div>
+                <div class="review-choices">
+                    ${choicesHtml}
+                </div>
+                <div class="review-explain">
+                    <strong>Explication :</strong> ${q.explain}
+                </div>
+            `;
+            reviewContainer.appendChild(reviewItem);
+        });
+    }
+
+    function unlockLevel(lvl) {
+        if (!state.unlockedLevels.includes(lvl)) {
+            state.unlockedLevels.push(lvl);
+        }
+    }
+
+    function saveProgression() {
+        localStorage.setItem('master_reseau_pro_progression_v2', JSON.stringify({
+            unlockedLevels: state.unlockedLevels,
+            completedScores: state.completedScores
+        }));
+    }
+
+    function handleActionClickAfterResult() {
+        const questions = quizDatabase[state.currentLevel];
+        const total = questions.length;
+        const correct = state.runScores.filter(x => x === true).length;
+        const percent = Math.round((correct / total) * 100);
+        const isPass = percent >= 70;
+
+        if (isPass) {
+            if (state.currentLevel === 'debutant') {
+                switchLevel('intermediaire');
+            } else if (state.currentLevel === 'intermediaire') {
+                switchLevel('expert');
+            } else {
+                restartCurrentLevel();
+            }
+        } else {
+            restartCurrentLevel();
+        }
+    }
+
+    function restartCurrentLevel() {
+        state.currentIndex = 0;
+        state.runScores = [];
+        state.runUserAnswers = [];
+        state.isAnswered = false;
+
+        document.getElementById('quiz-running-view').style.display = 'block';
+        document.getElementById('quiz-result-view').style.display = 'none';
+        document.getElementById('restart-btn').style.display = 'none';
+        loadQuestion();
+    }
+
+    function resetProgress() {
+        const confirmation = confirm("Voulez-vous vraiment réinitialiser toute votre progression ? Cela supprime les niveaux débloqués et les scores enregistrés.");
+        if (!confirmation) return;
+
+        localStorage.removeItem('master_reseau_pro_progression_v2');
+        state.unlockedLevels = ['debutant'];
+        state.completedScores = {};
+        state.currentLevel = 'debutant';
+        state.currentIndex = 0;
+        state.runScores = [];
+        state.runUserAnswers = [];
+        state.isAnswered = false;
+
+        updateNavigationUI();
+        updateGlobalProgress();
+        restartCurrentLevel();
+        alert("Progression réinitialisée. Vous pouvez recommencer depuis le début.");
+    }
+</script>
+
+</body>
+</html>

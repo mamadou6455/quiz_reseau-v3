@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation du Quiz — Master Réseau Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #f4f7fb;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+            --card-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+            --level-color: #2563eb;
+        }
+
+        body[data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #111827;
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --primary: #60a5fa;
+            --primary-hover: #3b82f6;
+            --success: #34d399;
+            --danger: #f87171;
+            --warning: #fbbf24;
+            --border: #334155;
+            --card-shadow: 0 12px 35px rgba(2, 6, 23, 0.3);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 3vw, 24px);
+        }
+
+        .start-card {
+            width: min(760px, 100%);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            padding: clamp(20px, 4vw, 32px);
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+            color: var(--primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .level-hero {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            padding: 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--level-color) 12%, var(--bg-body)), var(--bg-body));
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .level-icon {
+            width: clamp(64px, 14vw, 80px);
+            height: clamp(64px, 14vw, 80px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: #fff;
+            background: var(--level-color);
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--level-color) 40%, transparent);
+        }
+
+        .level-hero h2 {
+            margin: 0 0 6px;
+            font-size: clamp(1.3rem, 3vw, 1.7rem);
+        }
+
+        .level-hero p {
+            margin: 0;
+            color: var(--text-sub);
+            line-height: 1.55;
+            font-size: clamp(0.88rem, 2vw, 0.95rem);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-box .label {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topics-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .topic-tag {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .rules-box {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .rules-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        .rules-box li { margin-bottom: 4px; }
+
+        .previous-score {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .previous-score.pass {
+            display: flex;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+        }
+
+        .previous-score.fail {
+            display: flex;
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--danger);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            flex: 1 1 200px;
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .error-state {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .error-state i {
+            font-size: 2.5rem;
+            color: var(--danger);
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 680px) {
+            .level-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .level-icon { margin: 0 auto; }
+
+            .stats-row { grid-template-columns: 1fr; }
+
+            .actions { flex-direction: column; }
+
+            .btn { width: 100%; }
+        }
+
+        @media (max-width: 400px) {
+            .topics-list { justify-content: center; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="start-card">
+        <div class="top-bar">
+            <h1><i class="fas fa-rocket"></i> Préparation du quiz</h1>
+            <button class="theme-btn" onclick="toggleTheme()" title="Changer de thème" aria-label="Changer de thème">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div id="content-area">
+            <div class="level-hero">
+                <div class="level-icon" id="level-icon"><i class="fas fa-baby-carriage"></i></div>
+                <div>
+                    <h2 id="level-title">Niveau Débutant</h2>
+                    <p id="level-description">Chargement...</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="value" id="stat-questions">30</div>
+                    <div class="label">Questions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value">70%</div>
+                    <div class="label">Score minimum</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="stat-time">~15 min</div>
+                    <div class="label">Durée estimée</div>
+                </div>
+            </div>
+
+            <p class="section-title"><i class="fas fa-book-open"></i> Thèmes abordés</p>
+            <div class="topics-list" id="topics-list"></div>
+
+            <div class="rules-box">
+                <p class="section-title" style="margin-bottom: 8px;"><i class="fas fa-lightbulb"></i> Règles du quiz</p>
+                <ul>
+                    <li>Sélectionnez une ou plusieurs réponses selon le type de question.</li>
+                    <li>Validez chaque réponse pour voir l'explication détaillée.</li>
+                    <li>Obtenez au moins <strong>70%</strong> pour débloquer le niveau suivant.</li>
+                    <li>Votre progression est sauvegardée automatiquement.</li>
+                    <li>Raccourcis clavier : touches <strong>1–9</strong> pour sélectionner, <strong>Entrée</strong> pour valider.</li>
+                </ul>
+            </div>
+
+            <div id="previous-score" class="previous-score"></div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> Commencer le quiz
+                </button>
+                <button class="btn btn-outline" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Retour aux niveaux
+                </button>
+            </div>
+        </div>
+
+        <div id="error-area" class="error-state" style="display: none;">
+            <i class="fas fa-lock"></i>
+            <h2>Niveau indisponible</h2>
+            <p id="error-message" style="color: var(--text-sub);">Ce niveau est verrouillé ou introuvable.</p>
+            <div class="actions" style="margin-top: 20px; justify-content: center;">
+                <button class="btn btn-outline" onclick="goBack()">
+                    <i class="fas fa-home"></i> Retour à l'accueil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const LEVEL_META = {
+            debutant: {
+                label: 'Débutant',
+                icon: 'fa-baby-carriage',
+                color: '#10b981',
+                questions: 30,
+                estimatedMinutes: 15,
+                description: 'Découvrez les fondamentaux du réseau : adressage IP, protocoles essentiels, modèle OSI et équipements de base.',
+                topics: ['Adressage IPv4', 'Modèle OSI', 'DHCP & DNS', 'Équipements LAN', 'Protocoles web']
+            },
+            intermediaire: {
+                label: 'Intermédiaire',
+                icon: 'fa-route',
+                color: '#2563eb',
+                questions: 35,
+                estimatedMinutes: 20,
+                description: 'Approfondissez vos connaissances : sous-réseaux, routage dynamique, VLANs, sécurité Wi-Fi et protocoles avancés.',
+                topics: ['Sous-réseaux / VLSM', 'OSPF & RIP', 'VLAN & 802.1Q', 'DHCP & NAT', 'Sécurité réseau']
+            },
+            expert: {
+                label: 'Expert',
+                icon: 'fa-trophy',
+                color: '#f59e0b',
+                questions: 35,
+                estimatedMinutes: 25,
+                description: 'Maîtrisez les concepts avancés : BGP, MPLS, IPv6, SD-WAN, Zero Trust et architectures enterprise.',
+                topics: ['BGP & MPLS', 'IPv6 avancé', 'OSPF multi-zones', 'IPSec & VPN', 'SD-WAN & Zero Trust']
+            }
+        };
+
+        const PROGRESS_KEY = 'master_reseau_pro_progression_v2';
+
+        function getTheme() {
+            return localStorage.getItem('master_reseau_pro_theme') || 'light';
+        }
+
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            const icon = document.getElementById('theme-icon');
+            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('master_reseau_pro_theme', theme);
+        }
+
+        function toggleTheme() {
+            setTheme(getTheme() === 'light' ? 'dark' : 'light');
+        }
+
+        function readProgression() {
+            try {
+                return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getLevel() {
+            const fromSession = sessionStorage.getItem('quiz_start_level');
+            if (fromSession && LEVEL_META[fromSession]) return fromSession;
+
+            const params = new URLSearchParams(window.location.search);
+            const fromUrl = params.get('level');
+            if (fromUrl && LEVEL_META[fromUrl]) return fromUrl;
+
+            return null;
+        }
+
+        function isLevelUnlocked(level, progression) {
+            const unlocked = progression.unlockedLevels || ['debutant'];
+            return unlocked.includes(level);
+        }
+
+        function renderLevel(level) {
+            const meta = LEVEL_META[level];
+            document.documentElement.style.setProperty('--level-color', meta.color);
+            document.title = `Quiz ${meta.label} — Master Réseau Pro`;
+
+            document.getElementById('level-icon').innerHTML = `<i class="fas ${meta.icon}"></i>`;
+            document.getElementById('level-title').textContent = `Niveau ${meta.label}`;
+            document.getElementById('level-description').textContent = meta.description;
+            document.getElementById('stat-questions').textContent = meta.questions;
+            document.getElementById('stat-time').textContent = `~${meta.estimatedMinutes} min`;
+
+            const topicsEl = document.getElementById('topics-list');
+            topicsEl.innerHTML = meta.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+
+            const progression = readProgression();
+            const score = progression.completedScores && progression.completedScores[level];
+            const prevEl = document.getElementById('previous-score');
+
+            if (score !== undefined) {
+                const pass = score >= 70;
+                prevEl.className = `previous-score ${pass ? 'pass' : 'fail'}`;
+                prevEl.innerHTML = pass
+                    ? `<i class="fas fa-check-circle"></i> Meilleur score : ${score}% — Niveau réussi !`
+                    : `<i class="fas fa-redo"></i> Dernier score : ${score}% — Réessayez pour atteindre 70%`;
+            } else {
+                prevEl.style.display = 'none';
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('content-area').style.display = 'none';
+            document.getElementById('error-area').style.display = 'block';
+            document.getElementById('error-message').textContent = message;
+        }
+
+        function startQuiz() {
+            const level = getLevel();
+            if (!level) return;
+            sessionStorage.setItem('quiz_pending_action', 'start');
+            sessionStorage.setItem('quiz_pending_level', level);
+            sessionStorage.removeItem('quiz_start_level');
+            window.location.href = 'index.html';
+        }
+
+        function goBack() {
+            sessionStorage.removeItem('quiz_start_level');
+            window.location.href = 'index.html#levels';
+        }
+
+        setTheme(getTheme());
+
+        const level = getLevel();
+        if (!level) {
+            showError('Aucun niveau sélectionné. Choisissez un niveau depuis la page principale.');
+        } else {
+            const progression = readProgression();
+            if (!isLevelUnlocked(level, progression)) {
+                showError('Ce niveau est verrouillé. Réussissez le niveau précédent avec au moins 70% pour le débloquer.');
+            } else {
+                renderLevel(level);
+            }
+        }
+    </script>
+</body>
+</html>
